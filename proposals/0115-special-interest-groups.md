@@ -26,6 +26,7 @@ The contributor ladder gives maintainers responsibility for strategy and policy 
 
 ### Problems with the current approach
 
+* **The path into the community is unclear.** People who want to help can struggle to find where to start or whom to ask. SIGs provide groups with clear scopes, public communication channels, and named leads. Contributors can use these channels to meet people, understand shared goals, and find useful work. Continued participation can help them build relationships and take on more responsibility in the community.
 * **Decision boundaries are unclear.** Contributors sometimes ask the Steering Committee to make technical decisions while the relevant knowledge can already exist among maintainers. A recognized group with a clear scope would help contributors find the right place for discussion.
 * **Shared concerns have no recognized owner.** For example, an exporter or SDK group could define expectations and processes for its area. It could help evaluate and support proposed project donations. The Steering Committee does not always have the knowledge needed to do these evaluations.
 * **Related repositories can develop without shared direction.** Contributors can create related repositories without a shared understanding of their purposes. A SIG could help them discuss direction and coordinate work.
