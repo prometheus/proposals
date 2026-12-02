@@ -6,9 +6,9 @@
 * **Implementation Status:** `Not implemented`
 
 * **Related Issues and PRs:**
-  * [prometheus/org-infra#180: Import prometheus-elector and add its maintainers team](https://github.com/prometheus/org-infra/pull/180)
-  * [prometheus/org-infra#176: Add Pyrra maintainers and generate its MAINTAINERS.md](https://github.com/prometheus/org-infra/pull/176)
-  * [prometheus/org-infra#150: Import pyrra and promql-rs and add their maintainer teams](https://github.com/prometheus/org-infra/pull/150)
+  * [prometheus/org-infra#180: Import prometheus-elector and add its maintainers team](https://github.com/prometheus/org-infra/pull/180) (private repo, visible to Prometheus Members)
+  * [prometheus/org-infra#176: Add Pyrra maintainers and generate its MAINTAINERS.md](https://github.com/prometheus/org-infra/pull/176) (private repo)
+  * [prometheus/org-infra#150: Import pyrra and promql-rs and add their maintainer teams](https://github.com/prometheus/org-infra/pull/150) (private repo)
   * [PROM-95: Standardize Prometheus GitHub teams and repository access](https://github.com/prometheus/proposals/pull/95)
   * [PROM-114: Nominate maintainers via pull requests to org-infra](https://github.com/prometheus/proposals/pull/114)
   * [PROM-115: Establish Prometheus Special Interest Groups](https://github.com/prometheus/proposals/pull/115)
@@ -25,7 +25,7 @@
 
 ## Why
 
-The Prometheus project operates two main GitHub organizations under [Prometheus Governance](https://github.com/prometheus/governance/blob/main/GOVERNANCE.md): `github.com/prometheus` (64 active repositories in `org-infra`) and `github.com/prometheus-community` (40 active repositories). Governance 2.0, the elected Steering Committee, [PROM-95](./0095-teams-and-org-permissions.md), and [prometheus/org-infra](https://github.com/prometheus/org-infra) gave us clear rules for individual contributors joining the org and becoming maintainers.
+The Prometheus project operates two main GitHub organizations under [Prometheus Governance](https://github.com/prometheus/governance/blob/main/GOVERNANCE.md): `github.com/prometheus` (64 active repositories in `org-infra`) and `github.com/prometheus-community` (40 active repositories). Governance 2.0, the elected Steering Committee, [PROM-95](./0095-teams-and-org-permissions.md), and [prometheus/org-infra](https://github.com/prometheus/org-infra), a private repository visible only to Prometheus Members, gave us clear rules for individual contributors joining the org and becoming maintainers.
 
 We still lack an up-to-date process for adopting external repositories into either organization, and for onboarding the existing maintainers who arrive with them.
 
@@ -157,7 +157,7 @@ Once onboarded, fast-tracked maintainers hold ordinary Prometheus Member and Mai
 
 ### Migrating in-flight adoptions
 
-Repositories already transferred to `prometheus-community` whose maintainers are currently blocked in `prometheus/org-infra`, specifically [prometheus/org-infra#176](https://github.com/prometheus/org-infra/pull/176) for `pyrra` and [prometheus/org-infra#180](https://github.com/prometheus/org-infra/pull/180) for `prometheus-elector`, do not need to re-transfer. Once this proposal is accepted and `ROLES.md` is updated, sponsors and incoming maintainers can complete the fast-track verification checklist in a short tracking issue in `prometheus/governance` or directly on the open `org-infra` PR. Completing the 2 cross-employer sponsor endorsements, nominee 2FA/CoC attestation, and Steering Committee verification unblocks both PRs immediately.
+Repositories already transferred to `prometheus-community` whose maintainers are currently blocked in `prometheus/org-infra`, specifically [prometheus/org-infra#176](https://github.com/prometheus/org-infra/pull/176) for `pyrra` and [prometheus/org-infra#180](https://github.com/prometheus/org-infra/pull/180) for `prometheus-elector`, do not need to re-transfer. Because `prometheus/org-infra` is private, incoming non-Member maintainers cannot view or comment on those PRs. Once this proposal is accepted and `ROLES.md` is updated, sponsors and incoming maintainers complete the fast-track verification checklist publicly in a short tracking issue in `prometheus/governance`. Completing the 2 cross-employer sponsor endorsements, nominee 2FA/CoC attestation, and Steering Committee verification unblocks both `org-infra` PRs immediately.
 
 ### Open questions
 
