@@ -209,7 +209,7 @@ Single-sponsor approval makes it too easy for one employee to import their own c
 
 ## Action Plan
 
-* [ ] Reach consensus on this proposal in `prometheus/proposals` and approve the corresponding governance policy change via Steering Committee vote per `GOVERNANCE.md`.
+* [ ] Reach consensus on this proposal in `prometheus/proposals`, hold at least a 2-week public comment window, and approve the `prometheus/governance` amendment with a 2/3 Steering Committee vote per [GOVERNANCE.md](https://github.com/prometheus/governance/blob/main/GOVERNANCE.md#changes-to-the-governance).
 * [ ] Add a `PROJECT_ADOPTION.md` policy document to `prometheus/governance` (linked from `GOVERNANCE.md` and `ROLES.md`) defining `prometheus-community` vs. `prometheus` placement, graduation, adoption prerequisites, step-by-step intake, and archival rules.
 * [ ] Update `prometheus/governance/ROLES.md` with the "Becoming a Member and Maintainer via Project Adoption" fast-track path, covering pre-transfer contribution credit, mature-project and non-code stewardship, the 4 individual checks, and the default cap of 3 fast-tracked maintainers per donation.
 * [ ] Add a `.github/ISSUE_TEMPLATE/repo-adoption.yml` issue template and `repo-adoption` label in `prometheus/governance`.
