@@ -136,9 +136,9 @@ The proposer opens a pull request in [prometheus/governance](https://github.com/
 
 A group does not need a written decision process before recognition.
 
-During public review, the proposed leads and the Steering Committee seek agreement from affected repository maintainers. They discuss boundaries with other affected groups. They update the charter until the responsibilities and authority are clear.
+During public review, the proposed leads and the Steering Committee seek agreement from affected repository maintainers. Assigning an actively maintained repository to a SIG requires consent from its maintainers. They discuss boundaries with other affected groups. They update the charter until the responsibilities and authority are clear.
 
-The Steering Committee makes the final decision on repository assignments. This includes cases where objections remain unresolved. Proposed leads must agree to serve. A Steering Committee member must volunteer as liaison.
+The Steering Committee cannot assign an actively maintained repository to a SIG over its maintainers' objections. For repositories without active maintainers, the committee decides the assignment. Proposed leads must agree to serve. A Steering Committee member must volunteer as liaison.
 
 SIG creation requires a Steering Committee vote. More than half of the current committee members must approve. The same voting threshold applies to SIG scope changes and dissolution.
 
@@ -207,7 +207,7 @@ The committee manages liaison assignments. If a liaison leaves the committee or 
 
 A SIG proposes scope or repository assignment changes through a charter pull request in the governance repository. Changes can increase or reduce scope. They can also add or remove repositories.
 
-The Steering Committee reviews these changes publicly. It seeks agreement from affected maintainers and groups. It uses the ordinary voting threshold described above. The liaison coordinates the related access and infrastructure changes.
+The Steering Committee reviews these changes publicly. It seeks agreement from affected maintainers and groups. Adding an actively maintained repository or expanding a SIG's authority over it requires its maintainers' consent. For repositories without active maintainers, the committee decides the assignment. It uses the ordinary voting threshold described above. The liaison coordinates the related access and infrastructure changes.
 
 A SIG can create subgroups or change its internal structure within its approved scope. Substantive charter changes about this structure require liaison approval. They do not require a full committee vote. Liaison approval does not permit a larger scope.
 
@@ -243,7 +243,7 @@ People keep access held for separate reasons. Resources needed for continuing wo
 * [ ] Update `prometheus/governance/GOVERNANCE.md` to recognize SIGs and distinguish them from WGs. Update Roles, Charter, Decision process, Changes to the Governance, and Authority, Facilitation, and Decision-Making. Describe ordinary voting for SIG creation, scope changes, and dissolution. Require public review and consultation without a fixed review period. Describe liaison approval for internal organization and escalation of unresolved disagreements. Distinguish these decisions from changes to governance rules.
 * [ ] Document liaison responsibilities and leadership continuity in `prometheus/governance/GOVERNANCE.md`. Cover liaison assignment, approval, infrastructure changes, separation from leadership, and replacement. Include the rules that exclude involved committee members from discussions and votes. Cover SIG-selected leads with liaison approval, departures, eligibility changes, employer changes, restoration of leadership, and dissolution. Extend Involuntary Removal or Demotion to SIG leads.
 * [ ] Update `prometheus/proposals/README.md` with SIG proposal approval rules. Require proposals to identify affected SIGs and get approval from their leads. Describe the preference for approval from all leads. Describe the alternative for leads who do not respond: at least half of each affected SIG's leads, rounded up. Cover objections, escalation, maintainer participation, and existing approvals for areas without SIGs.
-* [ ] Add a SIG creation process and charter template under `prometheus/governance/sigs/`. Include required charter fields, clear shared responsibilities, and review that seeks agreement from affected maintainers. Include leadership requirements and a separate volunteer liaison from the committee. Cover both organizations. Do not require repository assignments.
+* [ ] Add a SIG creation process and charter template under `prometheus/governance/sigs/`. Include required charter fields and clear shared responsibilities. Require maintainer consent to assign an actively maintained repository or expand a SIG's authority over it. Keep Steering Committee authority to assign repositories without active maintainers. Include leadership requirements and a separate volunteer liaison from the committee. Cover both organizations. Do not require repository assignments.
 * [ ] Add an index under `prometheus/governance/sigs/`. Link approved charters. Make current leads, repository assignments, communication channels, and liaisons easy to find.
 * [ ] Document the liaison's responsibility for access and resource removal or transfer. Assign responsibility to the committee when no liaison is available. Keep service checklists and credential rotation procedures in infrastructure documentation.
 * [ ] Announce the process. Members can then propose SIGs, and the committee can help organize groups where needed.
