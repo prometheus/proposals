@@ -74,13 +74,13 @@ The two GitHub organizations signal different expectations to users and carry di
 | Typical examples                | Community exporters (`windows_exporter`, `postgres_exporter`, `smartctl_exporter`), operational tools (`helm-charts`, `ansible`, `pyrra`, `prometheus-elector`, `prom-label-proxy`), IDE plugins, incubating work (`prometheus.rs`, `parquet-wg`). | Core binaries (`prometheus`, `alertmanager`, `pushgateway`), core exporters (`node_exporter`, `blackbox_exporter`, `mysqld_exporter`, `exporter-toolkit`), official SDKs (`client_golang`, `client_java`, `client_python`, `client_rust`), specs and interop (`prometheus-specifications`, `compliance`, `otlptranslator`), core infra and governance (`governance`, `proposals`, `org-infra`, `docs`, `promu`, `social`). |
 | Stability expectation           | Owned by repository maintainers; best-effort oversight from the broader Prometheus project.                                                                                                                                                        | High stability, documented compatibility, and coordinated release and security-response expectations.                                                                                                                                                                                                                                                                                                                      |
 | Minimum maintainership at entry | At least 1 active, committed maintainer (2+ preferred).                                                                                                                                                                                            | At least 2 active maintainers from at least 2 independent employers (exceptions only for Steering-Committee-run project infra such as `prometheus/social`).                                                                                                                                                                                                                                                                |
-| Approval mechanism              | Adoption issue in `prometheus/governance` with a 7-day lazy-consensus review, led by the relevant SIG's leads and SC liaison (per PROM-115) or, when no SIG applies, by 2 cross-employer Maintainer sponsors and an SC member.                     | Design doc PR in `prometheus/proposals` (`PROM-NNN`) with a 14-day review, affected maintainer/SIG consensus, and Steering Committee majority vote.                                                                                                                                                                                                                                                                        |
+| Approval mechanism              | Adoption issue in `prometheus/governance` with a 7-day lazy-consensus review, led by the relevant SIG's leads and SC liaison (per PROM-115) or, when no SIG applies, by 2 cross-employer Maintainer sponsors and an SC member.                     | SIG-led graduation (when a SIG has SC-approved criteria): public graduation issue with a 14-day lazy-consensus review, approved by SIG leads and the SC liaison. Direct adoption or no-SIG fallback: `PROM-NNN` PR in `prometheus/proposals` with a 14-day review, affected maintainer/SIG consensus, and Steering Committee majority vote.                                                                                |
 
 Use four placement rules when deciding where a project goes:
 
 1. Default to `prometheus-community` for all adopted external projects. New exporters, Helm charts, operators, leader-election sidecars, SLO tools, editor plugins, proxies, and incubating experiments all start in `prometheus-community`. Starting there gives the project a neutral CNCF home, DevStats credit, and `org-infra` management without over-promising core stability on day one.
 2. Reserve direct adoption into `prometheus` for narrow core cases. Direct entry into `prometheus` applies only to official specifications or compliance suites, core project infrastructure, official tier-1 client libraries, or foundational libraries directly depended on by core `prometheus/*` repositories. Every direct adoption requires an approved `prometheus/proposals` PR.
-3. Graduate from `prometheus-community` to `prometheus` once proven. Instead of debating upfront whether a donation is "core enough", adopt it into `prometheus-community` first. Mature projects, including exporters that serve as core ecosystem deliverables, can graduate later via a `prometheus/proposals` PR after demonstrating core strategic fit, stable releases, security readiness, conformance where applicable, and at least 2 active maintainers across 2+ independent employers.
+3. Graduate from `prometheus-community` to `prometheus` once proven. Instead of debating upfront whether a donation is "core enough", adopt it into `prometheus-community` first. Mature projects, including exporters that serve as core ecosystem deliverables, can graduate later once they demonstrate core strategic fit, stable releases, security readiness, conformance where applicable, and at least 2 active maintainers across 2+ independent employers. A recognized SIG with Steering-Committee-approved graduation criteria can drive and approve promotions within its scope. Otherwise, graduation uses a `prometheus/proposals` PR and a Steering Committee majority vote.
 4. Keep the same placement bar for brand-new repositories. Creating an empty repository in either organization follows the same placement rules and approval mechanism, simply without external maintainers to onboard.
 
 ```mermaid
@@ -93,14 +93,17 @@ flowchart TD
     D --> F["Open PROM-NNN PR in prometheus/proposals (2+ maintainers across 2+ employers)"]
 
     E --> G["7-day public lazy-consensus review + incoming maintainer verification (SIG leads and SC liaison, or SC fallback)"]
-    F --> H["14-day public review + maintainer/SIG consensus + Steering Committee vote"]
+    F --> H["14-day public review + maintainer/SIG consensus + Steering Committee majority vote"]
 
-    G --> I["SC liaison or Steering Committee member accepts repo transfer"]
+    G --> I["SC liaison or Steering Committee member executes repo transfer"]
     H --> I
 
     I --> J["Single atomic prometheus/org-infra PR: import repo, create maintainer team, add verified members"]
     J --> K["Post-transfer hygiene PR (LICENSE, CoC, SECURITY.md, DCO, registry handover)"]
-    K -. "Later, when mature and multi-company" .-> F
+    K -. "Later, when mature and multi-company" .-> L{"Relevant SIG with SC-approved graduation criteria?"}
+    L -- "Yes" --> M["14-day public lazy-consensus review approved by SIG leads and SC liaison"]
+    L -- "No (fallback)" --> F
+    M --> I
 ```
 
 ### Adoption prerequisites
@@ -129,10 +132,25 @@ When a recognized SIG under [PROM-115](https://github.com/prometheus/proposals/p
 
 #### Path B: Direct adoption into `prometheus` or graduation from `prometheus-community`
 
-1. Open a `PROM-NNN` proposal PR in `prometheus/proposals`. Explain why the project belongs in `prometheus` rather than `prometheus-community`, and document its stability, test or compliance coverage, security-response readiness, and multi-company maintainership (at least 2 active maintainers across at least 2 independent employers).
+Every project entering `github.com/prometheus` must meet the same baseline bar: core strategic fit, stable releases, test or compliance coverage, security-response readiness, and multi-company maintainership (at least 2 active maintainers across at least 2 independent employers).
+
+##### Track B1: SIG-led graduation from `prometheus-community` to `prometheus`
+
+A recognized SIG under [PROM-115](https://github.com/prometheus/proposals/pull/115) can define domain-specific graduation criteria, such as maturity requirements from an Exporter SIG. The Steering Committee approves those criteria in the SIG's charter or in an accepted `prometheus/proposals` PR. SIG graduation criteria must preserve the baseline bar above. Once those criteria are approved, promoting a qualifying project within the SIG's scope does not require a full Steering Committee vote:
+
+1. Open a graduation issue in [prometheus/governance](https://github.com/prometheus/governance/issues) documenting how the repository meets both the baseline bar and the SIG's approved graduation criteria, with agreement from the repository's maintainers.
+2. Run a 14-calendar-day public review window announced on `prometheus-developers` and `#prometheus-dev`.
+3. Approve via SIG lead consensus (following PROM-115 lead approval rules) and Steering Committee liaison sign-off under lazy consensus. If any Steering Committee member or two or more Maintainers raise an unresolved objection within 14 days, or if the SIG and its liaison disagree, the graduation escalates to a Steering Committee majority vote.
+4. The Steering Committee liaison executes the transfer and `org-infra` update, detaching the repository from `prometheus-community` first before re-importing under `prometheus`, matching the pattern in [prometheus/org-infra#182](https://github.com/prometheus/org-infra/pull/182) and [prometheus/org-infra#183](https://github.com/prometheus/org-infra/pull/183).
+
+##### Track B2: Direct adoption into `prometheus` or no-SIG graduation fallback
+
+All direct adoptions into `prometheus`, and any graduation where no relevant SIG has Steering-Committee-approved graduation criteria, follow the proposal process:
+
+1. Open a `PROM-NNN` proposal PR in `prometheus/proposals`. Explain why the project belongs in `prometheus` rather than `prometheus-community`, and document how it meets the baseline bar above.
 2. Leave the proposal open for at least 14 calendar days, announced on `prometheus-developers` and `#prometheus-dev` (and discussed at the DevSummit if contested).
-3. Obtain approval from affected maintainers and any relevant SIG, plus a majority vote of the Steering Committee per [GOVERNANCE.md](https://github.com/prometheus/governance/blob/main/GOVERNANCE.md#decision-process).
-4. Execute the transfer and `org-infra` update. When graduating from `prometheus-community`, detach the repository first before re-importing under `prometheus`, matching the pattern in [prometheus/org-infra#182](https://github.com/prometheus/org-infra/pull/182) and [prometheus/org-infra#183](https://github.com/prometheus/org-infra/pull/183).
+3. Obtain approval from affected maintainers and any relevant SIG leads (per PROM-115), plus a majority vote of the Steering Committee per [GOVERNANCE.md](https://github.com/prometheus/governance/blob/main/GOVERNANCE.md#decision-process).
+4. A Steering Committee member (or the SIG's Steering Committee liaison) executes the transfer and `org-infra` update. When graduating from `prometheus-community`, detach the repository first before re-importing under `prometheus`, matching the pattern in [prometheus/org-infra#182](https://github.com/prometheus/org-infra/pull/182) and [prometheus/org-infra#183](https://github.com/prometheus/org-infra/pull/183).
 
 #### Unmaintained repositories and archival
 
@@ -214,7 +232,7 @@ Single-sponsor approval makes it too easy for one employee to import their own c
 ## Action Plan
 
 * [ ] Reach consensus on this proposal in `prometheus/proposals`, hold at least a 2-week public comment window, and approve the `prometheus/governance` amendment with a 2/3 Steering Committee vote per [GOVERNANCE.md](https://github.com/prometheus/governance/blob/main/GOVERNANCE.md#changes-to-the-governance).
-* [ ] Add a `PROJECT_ADOPTION.md` policy document to `prometheus/governance` (linked from `GOVERNANCE.md` and `ROLES.md`) defining `prometheus-community` vs. `prometheus` placement, SIG-led adoption with a no-SIG fallback, graduation, adoption prerequisites, step-by-step intake, and archival rules.
+* [ ] Add a `PROJECT_ADOPTION.md` policy document to `prometheus/governance` (linked from `GOVERNANCE.md` and `ROLES.md`) defining `prometheus-community` vs. `prometheus` placement, SIG-led adoption and graduation with no-SIG fallbacks, adoption prerequisites, step-by-step intake, and archival rules.
 * [ ] Update `prometheus/governance/ROLES.md` with the "Becoming a Member and Maintainer via Project Adoption" fast-track path, covering pre-transfer contribution credit, mature-project and non-code stewardship, the 4 individual checks, and the default cap of 3 fast-tracked maintainers per donation.
 * [ ] Add a `.github/ISSUE_TEMPLATE/repo-adoption.yml` issue template and `repo-adoption` label in `prometheus/governance`.
 * [ ] Replace the obsolete instructions in `prometheus-community/community/REPOSITORIES.md` with a pointer to `prometheus/governance/PROJECT_ADOPTION.md` and triage or close stale adoption issues in `prometheus-community/community/issues`.
