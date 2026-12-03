@@ -142,7 +142,7 @@ During public review, the proposed leads and the Steering Committee seek agreeme
 
 The Steering Committee cannot assign an actively maintained repository to a SIG over its maintainers' objections. For repositories without active maintainers, the committee decides the assignment. Proposed leads must agree to serve. A Steering Committee member must volunteer as liaison.
 
-SIG creation requires a Steering Committee vote. More than half of the current committee members must approve. The same voting threshold applies to SIG scope changes and dissolution.
+SIG creation requires a Steering Committee vote. The same requirement applies to SIG scope changes and dissolution. For ordinary SIG decisions, approval requires more than half of the non-recused committee members. Recused members do not count toward this threshold.
 
 These are ordinary committee decisions under this framework. They do not change the governance rules themselves. They require public review and discussion with affected maintainers and groups. There is no fixed review period. Changes to governance rules still follow the existing governance amendment process.
 
@@ -201,7 +201,9 @@ The SIG manages everyday coordination within its charter. Liaison approval is ne
 
 A SIG can disagree with its liaison's decision. It can ask the full Steering Committee to review the issue.
 
-The liaison cannot also lead the same SIG. Other committee members can lead the SIG, but they must not join certain committee discussions or votes. These include escalations involving their SIG and their own involuntary removal as lead. They can provide relevant information before the remaining committee members discuss the decision.
+The liaison cannot also lead the same SIG. Committee members who lead a SIG must recuse themselves from decisions on its creation, scope changes, dissolution, escalations, and their own involuntary removal as lead.
+
+A liaison must recuse themselves when the committee reviews an appeal of their own decision. Recused members can provide relevant information before the remaining members discuss and vote.
 
 The committee manages liaison assignments. If a liaison leaves the committee or cannot continue, the committee arranges replacement support. It can reassign SIGs as new committee members join. A SIG keeps its existing authority while the liaison position is vacant.
 
