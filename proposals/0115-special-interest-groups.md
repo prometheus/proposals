@@ -75,7 +75,9 @@ Leads and maintainers should try to resolve disagreements together. If they cann
 
 Design proposals in `prometheus/proposals` must identify each SIG they affect. Each affected SIG's leads must approve the proposal.
 
-The preferred outcome is approval from all leads of each affected SIG. Some leads might not respond in a reasonable time after a request for review. In that case, approval from at least half of each affected SIG's leads is sufficient. Round up when the number of leads is odd.
+The preferred outcome is approval from all leads of each affected SIG. Approval must include at least two leads with independent affiliations from each affected SIG.
+
+Some leads might not respond in a reasonable time after a request for review. In that case, approval from at least half of each affected SIG's leads is sufficient. Round up when the number of leads is odd. Approval must still include at least two leads with independent affiliations from that SIG.
 
 This alternative applies only when leads do not respond. Contributors must discuss explicit objections. If they cannot resolve an objection, they can ask the Steering Committee to resolve it. The same process applies when affected SIGs cannot agree.
 
@@ -115,12 +117,12 @@ The proposer opens a pull request in [prometheus/governance](https://github.com/
 ## Leads
 
 <!-- List at least two leads who are Prometheus Members. -->
-<!-- Together, the leads must represent at least two employers. -->
+<!-- Together, the leads must represent at least two independent affiliations. -->
 
-| Name | GitHub username | Employer |
+| Name | GitHub username | Affiliation |
 | ---- | --------------- | -------- |
-| <Name> | <@username> | <Employer> |
-| <Name> | <@username> | <Employer> |
+| <Name> | <@username> | <Affiliation> |
+| <Name> | <@username> | <Affiliation> |
 
 ## Public communication channels
 
@@ -151,7 +153,7 @@ The Steering Committee can reject a SIG proposal. Possible reasons include:
 * The purpose or scope is unclear.
 * The proposal conflicts with the project mission or policies.
 * The scope substantially overlaps another SIG without a clear reason for a separate group.
-* The group lacks eligible leads from at least two employers.
+* The group lacks eligible leads with at least two independent affiliations.
 * No Steering Committee liaison is available.
 
 Other reasons are possible. The committee should explain its reasons in the charter pull request. It should state whether changes could resolve its concerns.
@@ -160,7 +162,7 @@ If scopes overlap, the committee can suggest that contributors join an existing 
 
 ### Participation and public information
 
-Anyone can participate in a SIG. Participants do not have to be Prometheus Members. A SIG must have at least two leads who are Members. Together, the leads must represent at least two employers.
+Anyone can participate in a SIG. Participants do not have to be Prometheus Members. A SIG must have at least two leads who are Members. Together, the leads must represent at least two independent affiliations, following the [company-representation rules in `GOVERNANCE.md`](https://github.com/prometheus/governance/blob/main/GOVERNANCE.md#limitations-on-company-representation).
 
 SIG work, meetings, and communication are public by default. This follows the existing Prometheus approach. The community should be able to find charters, current leads, assigned repositories, communication channels, and important decisions. Leads organize participation and keep this information current.
 
@@ -211,11 +213,11 @@ The Steering Committee reviews these changes publicly. It seeks agreement from a
 
 A SIG can create subgroups or change its internal structure within its approved scope. Substantive charter changes about this structure require liaison approval. They do not require a full committee vote. Liaison approval does not permit a larger scope.
 
-The SIG selects new or replacement leads, including for planned rotations. The liaison must approve the selection. The incoming leads must agree to serve. All leads must be Members. The group must continue to meet the minimum lead count and employer requirements.
+The SIG selects new or replacement leads, including for planned rotations. The liaison must approve the selection. The incoming leads must agree to serve. All leads must be Members. The group must continue to meet the minimum lead count and independent affiliation requirements.
 
 A lead who leaves voluntarily must give notice. The public charter must be updated. The full Steering Committee decides involuntary removal through its existing removal process. That process must be extended to include SIG leads.
 
-A person who loses Member status is no longer eligible to lead a SIG. Departures or employer changes can also leave a SIG without enough leads or employers. In these cases, the committee oversees work to restore eligible leadership from at least two employers. It discusses the situation with participants and affected maintainers. It decides whether to reorganize or dissolve the SIG. These changes do not automatically dissolve the SIG.
+A person who loses Member status is no longer eligible to lead a SIG. Departures or affiliation changes can also leave a SIG without enough leads or independent affiliations. In these cases, the committee oversees work to restore eligible leadership with at least two independent affiliations. It discusses the situation with participants and affected maintainers. It decides whether to reorganize or dissolve the SIG. These changes do not automatically dissolve the SIG.
 
 The committee can dissolve or reorganize a SIG if its purpose disappears or its responsibilities need to move. A SIG can also request dissolution. Dissolution and scope changes follow the ordinary committee approval process. The public charter or index must record the result. Dissolution does not itself remove repository maintainers or end repository maintenance.
 
@@ -237,12 +239,12 @@ People keep access held for separate reasons. Resources needed for continuing wo
 * [ ] Reach agreement on this proposal.
 * [ ] Adopt the required governance amendments through the existing process. Allow at least two weeks for public comments before a vote. Get approval from at least two-thirds of all current Steering Committee members.
 * [ ] Update Member privileges in `prometheus/governance/ROLES.md`. Include the right to propose a SIG and eligibility to serve as a lead.
-* [ ] Describe SIG leadership separately from the contributor ladder in `prometheus/governance/ROLES.md`. Include direction, coordination, proposal approval, and Member eligibility. Require at least two leads from at least two employers. Keep contribution-counting rules unchanged.
+* [ ] Describe SIG leadership separately from the contributor ladder in `prometheus/governance/ROLES.md`. Include direction, coordination, proposal approval, and Member eligibility. Require at least two leads with independent affiliations. Keep contribution-counting rules unchanged.
 * [ ] Clarify maintainer responsibilities in `prometheus/governance/ROLES.md`. Maintainers keep implementation authority and work with SIGs on shared direction and practices.
 * [ ] Document Triage access in `prometheus/governance/ROLES.md`. Keep the existing maintainer process for higher permissions. Update the PROM-95 access policy and `prometheus/org-infra` configuration for separate SIG lead teams in the applicable organizations. Exclude these teams from maintainer lists and code-owner assignments. Remove access when the role or assignment ends. Preserve access held for separate reasons. Leave team names and automation design to implementation.
 * [ ] Update `prometheus/governance/GOVERNANCE.md` to recognize SIGs and distinguish them from WGs. Update Roles, Charter, Decision process, Changes to the Governance, and Authority, Facilitation, and Decision-Making. Describe ordinary voting for SIG creation, scope changes, and dissolution. Require public review and consultation without a fixed review period. Describe liaison approval for internal organization and escalation of unresolved disagreements. Distinguish these decisions from changes to governance rules.
-* [ ] Document liaison responsibilities and leadership continuity in `prometheus/governance/GOVERNANCE.md`. Cover liaison assignment, approval, infrastructure changes, separation from leadership, and replacement. Include the rules that exclude involved committee members from discussions and votes. Cover SIG-selected leads with liaison approval, departures, eligibility changes, employer changes, restoration of leadership, and dissolution. Extend Involuntary Removal or Demotion to SIG leads.
-* [ ] Update `prometheus/proposals/README.md` with SIG proposal approval rules. Require proposals to identify affected SIGs and get approval from their leads. Describe the preference for approval from all leads. Describe the alternative for leads who do not respond: at least half of each affected SIG's leads, rounded up. Cover objections, escalation, maintainer participation, and existing approvals for areas without SIGs.
+* [ ] Document liaison responsibilities and leadership continuity in `prometheus/governance/GOVERNANCE.md`. Cover liaison assignment, approval, infrastructure changes, separation from leadership, and replacement. Include the rules that exclude involved committee members from discussions and votes. Cover SIG-selected leads with liaison approval, departures, eligibility changes, affiliation changes, restoration of leadership, and dissolution. Extend Involuntary Removal or Demotion to SIG leads.
+* [ ] Update `prometheus/proposals/README.md` with SIG proposal approval rules. Require proposals to identify affected SIGs and get approval from their leads. Describe the preference for approval from all leads. Describe the alternative for leads who do not respond: at least half of each affected SIG's leads, rounded up. Require approval from at least two leads with independent affiliations in each affected SIG, including when this alternative applies. Cover objections, escalation, maintainer participation, and existing approvals for areas without SIGs.
 * [ ] Add a SIG creation process and charter template under `prometheus/governance/sigs/`. Include required charter fields and clear shared responsibilities. Require maintainer consent to assign an actively maintained repository or expand a SIG's authority over it. Keep Steering Committee authority to assign repositories without active maintainers. Include leadership requirements and a separate volunteer liaison from the committee. Cover both organizations. Do not require repository assignments.
 * [ ] Add an index under `prometheus/governance/sigs/`. Link approved charters. Make current leads, repository assignments, communication channels, and liaisons easy to find.
 * [ ] Document the liaison's responsibility for access and resource removal or transfer. Assign responsibility to the committee when no liaison is available. Keep service checklists and credential rotation procedures in infrastructure documentation.
