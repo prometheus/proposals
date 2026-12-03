@@ -205,7 +205,7 @@ The liaison cannot also lead the same SIG. Committee members who lead a SIG must
 
 A liaison must recuse themselves when the committee reviews an appeal of their own decision. Recused members can provide relevant information before the remaining members discuss and vote.
 
-The committee manages liaison assignments. If a liaison leaves the committee or cannot continue, the committee arranges replacement support. It can reassign SIGs as new committee members join. A SIG keeps its existing authority while the liaison position is vacant.
+The committee manages liaison assignments. If a liaison leaves the committee or cannot continue, the committee arranges replacement support. It can reassign SIGs as new committee members join. A SIG keeps its existing authority while the liaison position is vacant. Until a replacement is assigned, the Steering Committee handles liaison responsibilities or appoints another committee member as interim liaison.
 
 ### Charter changes and leadership continuity
 
