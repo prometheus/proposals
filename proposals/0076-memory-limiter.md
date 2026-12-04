@@ -131,7 +131,7 @@ Unlike designs that derive or lower `GOMEMLIMIT` from configured memory threshol
 
 Importantly, `runtime/metrics` exclusively tracks memory managed by the Go runtime allocator (heap, goroutine stacks, runtime metadata). It excludes off-heap memory, such as mmap'd TSDB chunk files and kernel page cache. The reserve buffer between `GOMEMLIMIT` and the hard container cgroup limit (the 10–20% buffer preserved by `--auto-gomemlimit`) is specifically intended to absorb this off-heap and mmap'd footprint.
 
-If `GOMEMLIMIT` is unset (returning `math.MaxInt64` in `runtime/metrics`, which occurs if `--auto-gomemlimit=false` without an explicit environment variable or if auto-detection fails), Prometheus will **fail to start** with an explicit configuration error rather than operating with a silently inert limiter where `pressure_ratio ≈ 0`.
+If `GOMEMLIMIT` is unset (returning `math.MaxInt64` in `runtime/metrics`, which occurs if `--no-auto-gomemlimit` is passed without an explicit `GOMEMLIMIT` environment variable or if auto-detection fails), Prometheus will **fail to start** with an explicit error rather than operating with a silently inert limiter where `pressure_ratio ≈ 0`. Because `config.LoadFile` runs before `memlimit.Set` (and also runs inside `promtool check config`), this validation must happen in `cmd/prometheus/main.go` after `memlimit.Set` rather than during config parsing. In addition, the limiter loop re-reads `/gc/gomemlimit:bytes` on every check tick (updating `prometheus_memory_limiter_limit_bytes` accordingly) so dynamic updates from `--auto-gomemlimit.refresh-interval` (e.g., Vertical Pod Autoscaler) take effect automatically.
 
 ##### Baseline Capacity & `GOGC` Tuning
 
