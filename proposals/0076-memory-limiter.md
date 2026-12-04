@@ -138,12 +138,14 @@ If `GOMEMLIMIT` is unset (returning `math.MaxInt64` in `runtime/metrics`, which 
 Because Go triggers garbage collections based on target heap expansion over the surviving live set (`live_heap * (1 + GOGC/100)`), the limiter can only remain disengaged during steady-state operation if normal GC oscillations do not breach the Soft Limit threshold:
 `live_heap * (1 + GOGC/100) < soft_limit_ratio * GOMEMLIMIT`
 
-At default settings (`GOGC=100`, `soft_limit_ratio: 0.70`), Go permits the heap to double between collections (`1 + 100/100 = 2x`). Thus, to avoid engaging soft load shedding during normal operations, an operator's baseline live heap must remain below **35% of `GOMEMLIMIT`** (half of 70%).
+At Prometheus's default settings (`GOGC=75`, via `DefaultGoGCPercentage` in `config/config.go`, and `soft_limit_ratio: 0.70`), Go permits the heap to grow by 75% between collections (`1 + 75/100 = 1.75x`). Thus, to avoid engaging soft load shedding during normal operations, an operator's gross baseline live heap must remain below **40% of `GOMEMLIMIT`** (`0.70 / 1.75`, before accounting for non-heap runtime overhead such as goroutine stacks and runtime metadata).
 
-If persistent time-series growth pushes baseline live heap above this 35% boundary, operators have three clear ways to adapt without the limiter needing complex runtime heuristics:
+If persistent time-series growth pushes baseline live heap above this 40% boundary, operators have three clear ways to adapt without the limiter needing complex runtime heuristics:
 1. **Provision more container memory:** Increases total available RAM to support higher baseline time series cardinality.
 2. **Statically lower `GOGC`:** Configuring `--runtime.gogc=50` compresses allowable heap expansion between collections, raising the clean baseline live heap ceiling from 35% up to ~46% of `GOMEMLIMIT` at the cost of additional GC CPU usage.
 3. **Raise limit ratios:** Increasing `soft_limit_ratio` creates extra breathing room before non-destructive delays engage.
+
+Running with `GOGC=off` (`runtime.gogc: -1`) is unsupported when `--enable-feature=memory-limiter` is enabled: Go lets dead heap grow to ~97% of `GOMEMLIMIT` before collecting and disables `forcegcperiod`, which trips Hard Limit at 85% and deadlocks recovery once allocations stop. Like an unset `GOMEMLIMIT`, Prometheus fails startup and rejects config reloads when `GOGC < 0`.
 
 ### Feature Flag
 
@@ -172,13 +174,13 @@ Server operators need to understand the global impact of mitigations, including:
 ## How We Test and Verify
 
 To ensure the limiter protects against OOM crashes without introducing false positives during normal operations, implementation requires the following validation suite:
-1. **False-Positive Steady-State Test:** A healthy Prometheus operating at realistic steady-state utilization (<35% baseline live heap, matching the maximum allowable threshold before default `GOGC=100` oscillations breach the 70% Soft Limit) under continuous scrape and rule evaluation load must remain in normal operating state indefinitely, with `prometheus_memory_limiter_active{limit="soft|hard"}` remaining zero.
+1. **False-Positive Steady-State Test:** A healthy Prometheus operating at realistic steady-state utilization (<40% gross baseline live heap before non-heap runtime overhead, matching the maximum allowable threshold before default `GOGC=75` oscillations breach the 70% Soft Limit) under continuous scrape and rule evaluation load must remain in normal operating state indefinitely, with `prometheus_memory_limiter_active{limit="soft|hard"}` remaining zero.
 2. **Dynamic Equilibrium & Recovery Test:** Under an acute load burst, the server must shed load, stabilize in-use memory below the limit, and return cleanly to `ok` state (with targets returning to `up == 1`) within a bounded recovery window once the burst ends.
 3. **Skip-Path Regression Test:** Asserts that a memory-limited skipped scrape performs O(1) appends (reporting `up = 0` without walking `seriesPrev` to emit per-series staleness markers) and preserves the `scrapeCache` without flushing or re-allocating cached series entries.
 4. **Compaction Scoping Test:** Drives automatic compaction via `DB.Compact(ctx)` (not manual `DB.CompactHead`, which bypasses `db.autoCompact`) and asserts that when on-disk block compaction is paused by the Soft Limit, head-to-block compaction (`db.compactHead` and `db.compactOOOHead`) and WAL truncation still execute unimpeded, keeping active head memory and WAL disk size bounded.
 5. **Cross-Group Rule Dependency & Staleness Test:** Asserts that recording rules queried by alerting or recording rules in another group or file are never paused under Hard Limit, and that pausing an independent recording rule preserves `seriesInPreviousEval` without emitting staleness markers.
 6. **Pre-Decode HTTP 503 Rejection Test:** Asserts that memory-limited rejections on Remote Write, OTLP, Remote Read, and `/federate` return HTTP 503 with jittered `Retry-After` while reading zero bytes from the request body (wrapping outside `SnappyDecodeMiddleware` and `remoteReadGate`).
-7. **Startup & Live Reload Validation Test:** Asserts that Prometheus fails fast in `cmd/prometheus/main.go` after `memlimit.Set` when `GOMEMLIMIT` is unset (while `promtool check config` still succeeds), updates limits dynamically on `--auto-gomemlimit.refresh-interval`, hot-reloads `runtime.memory_limiter` changes (including immediately unpausing block compaction when disabled), preserves unspecified `enforcement` defaults on partial YAML overrides, and treats server-only toggles as no-ops in `--agent` mode.
+7. **Startup & Live Reload Validation Test:** Asserts that Prometheus fails fast in `cmd/prometheus/main.go` after `memlimit.Set` when `GOMEMLIMIT` is unset (while `promtool check config` still succeeds), rejects startup and config reloads when `GOGC < 0` (`runtime.gogc: -1` or `GOGC=off`), updates limits dynamically on `--auto-gomemlimit.refresh-interval`, hot-reloads `runtime.memory_limiter` changes (including immediately unpausing block compaction when disabled), preserves unspecified `enforcement` defaults on partial YAML overrides, and treats server-only toggles as no-ops in `--agent` mode.
 
 ## Future Enhancements
 
