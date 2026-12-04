@@ -111,6 +111,8 @@ runtime:
       pause_recording_rules: true
 ```
 
+Like other fields under `runtime:`, `runtime.memory_limiter` is hot-reloadable (for example, flipping `pause_block_compaction` to `false` on reload immediately unpauses block compaction). Partial `enforcement:` YAML overrides must preserve default `true` values for unspecified toggles rather than zeroing them to `false`. In Agent Mode (`--agent`), server-only toggles (such as Soft Limit toggles and `pause_recording_rules`) are treated as no-ops rather than validation errors.
+
 #### Relationship to Existing Scrape Limits
 
 Prometheus already provides per-scrape and per-job limits: `body_size_limit`, `sample_limit`, `label_limit`, `label_name_length_limit`, `label_value_length_limit`, and `target_limit`.
