@@ -69,7 +69,7 @@ Each recognized SIG has the same basic authority within its approved scope. It c
 
 SIG leads guide the group and work with repository maintainers. Shared direction and practices apply within the SIG's approved scope. Maintainers decide how to implement that direction in their repositories or parts of the codebase. They can challenge SIG direction through discussion. They explain their concerns and work with leads to find agreement.
 
-Leads and maintainers should try to resolve disagreements together. If they cannot agree, they can ask the Steering Committee to resolve the issue. SIGs can use the same process for disagreements between groups. Groups that agree directly do not need committee approval for their work together.
+Leads and maintainers should try to resolve disagreements together. If they cannot agree, they can ask the Steering Committee to resolve the issue. SIGs can use the same process for disagreements between groups. Groups that agree directly do not need committee approval for their work together. Once a disagreement is escalated to the Steering Committee, the contested change must wait until the committee resolves it. Unrelated work can continue.
 
 ### Proposals that affect SIGs
 
@@ -79,7 +79,7 @@ The preferred outcome is approval from all leads of each affected SIG. Approval 
 
 Some leads might not respond in a reasonable time after a request for review. In that case, approval from at least half of each affected SIG's leads is sufficient. Round up when the number of leads is odd. Approval must still include at least two leads with independent affiliations from that SIG.
 
-This alternative applies only when leads do not respond. Contributors must discuss explicit objections. If they cannot resolve an objection, they can ask the Steering Committee to resolve it. The same process applies when affected SIGs cannot agree.
+This alternative applies only when leads do not respond. Contributors must discuss explicit objections. If they cannot resolve an objection, they can ask the Steering Committee to resolve it. The same process applies when affected SIGs cannot agree. A proposal with an escalated objection must not merge until the Steering Committee resolves the objection.
 
 Affected maintainers are encouraged to join proposal discussions. SIG leads give formal approval for their SIG's scope. Maintainers remain responsible for implementation decisions.
 
