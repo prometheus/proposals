@@ -166,7 +166,7 @@ Server operators need to understand the global impact of mitigations, including:
 * **Limiter State & Thresholds:** [New] Introduces a boolean gauge, `prometheus_memory_limiter_active{limit="soft|hard"}`, indicating when mitigations are currently engaged, alongside `prometheus_memory_limiter_limit_bytes{limit="soft|hard"}` to expose the evaluated byte thresholds. Because configured percentage ratios (e.g., `0.70`) vary across servers and `--auto-gomemlimit` detects container RAM dynamically, exposing explicit byte limits allows operators managing large fleets to build unified alerts and dashboards without fine-tuning queries per server configuration. Following Prometheus conventions against exporting pre-calculated percentage ratios, operators monitor real-time memory pressure directly against these thresholds using existing Go runtime metrics already exposed by `client_golang` (e.g., comparing in-use memory against `go_gc_gomemlimit_bytes`).
 * **Compaction Status:** [Existing/New] Reuses existing `prometheus_tsdb_compactions_skipped_total` (for disabled auto-compaction) plus a new `prometheus_tsdb_block_compaction_paused` boolean gauge.
 * **Scrape Skips:** [New] `prometheus_target_scrapes_skipped_total`: Tracks how many scrapes the server has skipped.
-* **Rule Evaluation Pipeline:** [New] `prometheus_rule_group_iterations_skipped_total`: Tracks rule evaluations skipped due to memory limits (existing missed metrics only increment when ticks fall behind time, not on no-op pauses).
+* **Rule Evaluation Pipeline:** [New] `prometheus_rule_evaluations_skipped_total` (labeled `rule_group`, matching `prometheus_rule_evaluations_total`): Tracks individual independent recording rule evaluations skipped due to memory limits (existing missed metrics only increment when group ticks fall behind schedule, and mixed groups still evaluate alerting or dependent rules on each tick).
 * **Rejected Traffic:** [Existing] `prometheus_http_requests_total`: Tracks rejections of OTLP, remote write, remote read, and federation requests.
 
 ## How We Test and Verify
@@ -235,4 +235,4 @@ To simplify review and merging, implementation will be staged from core controll
 **Stage 3: Lossy Mitigations (Hard Limit)**
 * [ ] Implement OTLP and Remote Write request rejection logic at handler entry
 * [ ] Implement logic to pause/resume independent recording rules
-  * Metric to add: `prometheus_rule_group_iterations_skipped_total`.
+  * Metric to add: `prometheus_rule_evaluations_skipped_total`.
