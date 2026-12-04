@@ -142,7 +142,7 @@ At Prometheus's default settings (`GOGC=75`, via `DefaultGoGCPercentage` in `con
 
 If persistent time-series growth pushes baseline live heap above this 40% boundary, operators have three clear ways to adapt without the limiter needing complex runtime heuristics:
 1. **Provision more container memory:** Increases total available RAM to support higher baseline time series cardinality.
-2. **Statically lower `GOGC`:** Configuring `--runtime.gogc=50` compresses allowable heap expansion between collections, raising the clean baseline live heap ceiling from 35% up to ~46% of `GOMEMLIMIT` at the cost of additional GC CPU usage.
+2. **Statically lower `GOGC`:** Configuring `runtime.gogc: 50` compresses allowable heap expansion between collections, raising the clean baseline live heap ceiling from 40% up to ~46% of `GOMEMLIMIT` at the cost of additional GC CPU usage.
 3. **Raise limit ratios:** Increasing `soft_limit_ratio` creates extra breathing room before non-destructive delays engage.
 
 Running with `GOGC=off` (`runtime.gogc: -1`) is unsupported when `--enable-feature=memory-limiter` is enabled: Go lets dead heap grow to ~97% of `GOMEMLIMIT` before collecting and disables `forcegcperiod`, which trips Hard Limit at 85% and deadlocks recovery once allocations stop. Like an unset `GOMEMLIMIT`, Prometheus fails startup and rejects config reloads when `GOGC < 0`.
