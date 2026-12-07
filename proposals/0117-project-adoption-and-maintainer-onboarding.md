@@ -132,7 +132,7 @@ When a recognized SIG under [PROM-115](https://github.com/prometheus/proposals/p
 
 #### Path B: Direct adoption into `prometheus` or graduation from `prometheus-community`
 
-Every project entering `github.com/prometheus` must meet the same baseline bar: core strategic fit, stable releases, test or compliance coverage, security-response readiness, and multi-company maintainership (at least 2 active maintainers across at least 2 independent employers).
+Every project entering `github.com/prometheus` must meet the same baseline bar at entry: core strategic fit, stable releases, test or compliance coverage, security-response readiness, and at least 2 active maintainers not all affiliated with the same employer. Employer affiliation follows [GOVERNANCE.md](https://github.com/prometheus/governance/blob/main/GOVERNANCE.md#limitations-on-company-representation). This maintainership check applies at entry or graduation, so later employer changes do not trigger automatic demotion; ongoing health is covered by the archival rules below.
 
 ##### Track B1: SIG-led graduation from `prometheus-community` to `prometheus`
 
