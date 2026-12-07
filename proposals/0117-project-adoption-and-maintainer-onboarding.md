@@ -123,7 +123,7 @@ Three roles participate in a `prometheus-community` adoption:
 
 * **Adoption sponsors.** Either the leads of a recognized SIG covering the project's area under [PROM-115](https://github.com/prometheus/proposals/pull/115), or two sponsoring Prometheus Maintainers when no relevant SIG exists. At least two approving leads or sponsors must not be affiliated with the same employer, following [GOVERNANCE.md](https://github.com/prometheus/governance/blob/main/GOVERNANCE.md#limitations-on-company-representation), so at least one sponsor is always independent of any donating vendor. When an adoption fast-tracks incoming maintainers who are not yet Prometheus Members, two Prometheus Maintainers not affiliated with the same employer must endorse them to satisfy [ROLES.md](https://github.com/prometheus/governance/blob/main/ROLES.md). SIG leads who are Maintainers count toward those two sponsors; if a SIG lead is not a Maintainer, another Maintainer co-sponsors.
 * **Incoming maintainers.** Existing maintainers of the donated repository who will own it after transfer.
-* **Steering Committee liaison.** The SIG's Steering Committee liaison under [PROM-115](https://github.com/prometheus/proposals/pull/115), or a Steering Committee member when no relevant SIG exists.
+* **Steering Committee liaison.** The SIG's Steering Committee liaison under [PROM-115](https://github.com/prometheus/proposals/pull/115). When no relevant SIG exists, a Steering Committee member volunteers during issue triage in `prometheus/governance`, or the committee assigns one. When possible, that liaison should not be affiliated with the donating vendor.
 
 Adoption follows six steps:
 
