@@ -7,6 +7,7 @@
 
 * **Related Issues and PRs:**
   * [Issue-20236: Scrape: append native histogram stale markers for native histograms](https://github.com/prometheus/prometheus/issues/20236)
+  * [PR-20261: scrape: preserve native histogram stale marker types](https://github.com/prometheus/prometheus/pull/20261)
 
 * **Other docs or links:**
   * [Native Histograms specification](https://prometheus.io/docs/specs/native_histograms/)
@@ -68,7 +69,9 @@ Operators of Prometheus. Observability departments.
    3. Label value is `both`: drop the label. If the sample is an NHCB, then convert it to classic histogram and keep the NHCB as well, otherwise pass through.
    4. Label value is other: log a warning, but otherwise the feature does nothing.
 
-(1) The scrape cache needs an extra pointer field, which is `nil` if the series has float samples, and points to an interface if it does not.
+(1) The memory overhead in the scrape cache must be kept at the minimum. Proposed solution is to store the type of sample in the highest 8 bits of the `cacheEntry.lastIter uint64` field: 0 for floats, 1, 2 for integer and float exponential native histograms, 3, 4 for integer and float NHCB. This can already solve [Issue 20236](https://github.com/prometheus/prometheus/issues/20236). For keeping the custom values, replace `cacheEntry.st *stCache` with a pointer to a more generic struct.
+
+(2) The [Native Histograms specification](https://prometheus.io/docs/specs/native_histograms/#staleness-markers) says that in a histogram staleness marker, where the `sum` is the special stale NaN value, all other fields are ignored. It also says that all versions of a staleness marker (float, integer histogram, float histogram) must be treated as equivalent by the TSDB. This needs to be relaxed for this use case: the custom values of an NHCB staleness marker must be preserved and be meaningful, so that they can be sent over Remote-Write 2.0.
 
 The feature will store/transfer NHCB, a kind of native histogram, even if the configuration option `scrape_native_histograms` is disabled. The option `scrape_native_histograms` is about the scrape, not storage/transfer.
 
@@ -83,12 +86,12 @@ To enable the feature for transferring classic histograms as NHCB, the following
 1. Ensure that Remote-Write 2.0 protocol is used between the agent and the receiver.
 2. Enable the feature with `--web.remote-write-receiver.unwrap-classic-in-nhcb` on the receiver.
    * Optionally set `--web.remote-write-receiver.unwrap-classic-in-nhcb-label` on the receiver. The label name must not conflict with any existing label name.
-3. Stop the agent (1).
+3. Stop the agent (3).
 4. Configure the feature in scrape by enabling the `wrap_classic_in_nhcb` scrape configuration.
    * Optionally set the global `wrap_classic_in_nhcb_label` configuration option to the same label name as on the receiver.
 5. Start the agent.
 
-(1) When the feature is enabled while the agent is running, it means that the agent starts tracking NHCB series instead of classic histograms series. Different time series in turn mean that *the original series will be discontinued and get a staleness marker*. On the receiver side the new NHCB series are unwrapped to classic histogram series, so there is no change, however the staleness markers would still be inserted causing a small discontinuity. Stopping the agent clears the in-memory state (scrape cache) thus avoids sending the staleness markers.
+(3) When the feature is enabled while the agent is running, it means that the agent starts tracking NHCB series instead of classic histograms series. Different time series in turn mean that *the original series will be discontinued and get a staleness marker*. On the receiver side the new NHCB series are unwrapped to classic histogram series, so there is no change, however the staleness markers would still be inserted causing a small discontinuity. Stopping the agent clears the in-memory state (scrape cache) thus avoids sending the staleness markers.
 
 ### Server mode
 
