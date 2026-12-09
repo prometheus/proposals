@@ -63,6 +63,8 @@ External project authors and maintainers considering donating a repository to Pr
 
 This proposal covers adopting existing external repositories into `github.com/prometheus-community`. Repositories adopted there are owned by their maintainers with best-effort oversight from the broader project. Deciding when a project belongs directly in `github.com/prometheus` or graduates there from `prometheus-community`, including SIG-led graduation criteria, will be addressed in a separate follow-up proposal; in the meantime, both remain handled via a `PROM-NNN` proposal in `prometheus/proposals` and a Steering Committee majority vote.
 
+![PROM-117 project adoption and incoming maintainer onboarding overview](../assets/0117-project-adoption-and-maintainer-onboarding/adoption-overview.png)
+
 ### Adoption prerequisites
 
 Every external project proposed for adoption into `prometheus-community` must meet four baseline checks before transfer:
