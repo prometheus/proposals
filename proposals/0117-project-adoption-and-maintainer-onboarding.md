@@ -12,6 +12,7 @@
   * [PROM-95: Standardize Prometheus GitHub teams and repository access](https://github.com/prometheus/proposals/pull/95)
   * [PROM-114: Nominate maintainers via pull requests to org-infra](https://github.com/prometheus/proposals/pull/114)
   * [PROM-115: Establish Prometheus Special Interest Groups](https://github.com/prometheus/proposals/pull/115)
+  * [PROM-126: Consolidate prometheus-community into prometheus](https://github.com/prometheus/proposals/pull/126)
 
 * **Other docs or links:**
   * [Prometheus Governance](https://github.com/prometheus/governance/blob/main/GOVERNANCE.md)
@@ -19,7 +20,7 @@
   * [PROM-95: Standardize Prometheus GitHub teams and repository access](./0095-teams-and-org-permissions.md)
   * [Current prometheus-community REPOSITORIES.md](https://github.com/prometheus-community/community/blob/master/REPOSITORIES.md)
 
-> TL;DR: Define a governance process for adopting external projects into `github.com/prometheus-community`, replacing the outdated `prometheus-community/community/REPOSITORIES.md`. Fold a verified fast-track onboarding check for existing non-Member maintainers directly into the adoption review so proven maintainers keep access on day one while Steering Committee elections stay protected from abuse. Criteria for placing projects in `github.com/prometheus` or graduating between organizations are deferred to a follow-up proposal.
+> TL;DR: Define a governance process for adopting external projects into `github.com/prometheus-community`, replacing the outdated `prometheus-community/community/REPOSITORIES.md`. Fold a verified fast-track onboarding check for existing non-Member maintainers directly into the adoption review so proven maintainers keep access on day one while Steering Committee elections stay protected from abuse. The future of the two-organization split (whether to consolidate `prometheus-community` into `prometheus` or formalize placement and graduation criteria) is handled separately in [PROM-126](https://github.com/prometheus/proposals/pull/126).
 
 ## Why
 
@@ -53,7 +54,7 @@ External project authors and maintainers considering donating a repository to Pr
 
 ## Non-Goals
 
-* Defining criteria for placing projects in `github.com/prometheus` versus `github.com/prometheus-community`, creating brand-new empty repositories, or graduating repositories (including mature exporters) between organizations. Those rules, including any SIG-led graduation process, are deferred to a follow-up proposal. Until then, direct adoption into or graduation to `github.com/prometheus` continues to require a `PROM-NNN` proposal in `prometheus/proposals` and a Steering Committee majority vote.
+* Deciding the long-term split between `github.com/prometheus` and `github.com/prometheus-community`, creating brand-new empty repositories, or graduating repositories (including mature exporters) between organizations. The organization layout question is tracked separately in [PROM-126](https://github.com/prometheus/proposals/pull/126), which proposes consolidating `prometheus-community` into `prometheus`. Until that decision lands, direct adoption into or graduation to `github.com/prometheus` continues to require a `PROM-NNN` proposal in `prometheus/proposals` and a Steering Committee majority vote.
 * Reorganizing or transferring repositories already hosted in `prometheus` or `prometheus-community`. Existing repositories in `prometheus`, including core exporters, stay where they are.
 * Changing the regular contributor ladder in [ROLES.md](https://github.com/prometheus/governance/blob/main/ROLES.md) for individual contributors joining existing Prometheus repositories.
 * Redefining the [PROM-95](./0095-teams-and-org-permissions.md) team hierarchy (`members` -> `<repo>-maintainers` -> optional `<repo>-admins`).
@@ -61,7 +62,7 @@ External project authors and maintainers considering donating a repository to Pr
 
 ## How
 
-This proposal covers adopting existing external repositories into `github.com/prometheus-community`. Repositories adopted there are owned by their maintainers with best-effort oversight from the broader project. Deciding when a project belongs directly in `github.com/prometheus` or graduates there from `prometheus-community`, including SIG-led graduation criteria, will be addressed in a separate follow-up proposal; in the meantime, both remain handled via a `PROM-NNN` proposal in `prometheus/proposals` and a Steering Committee majority vote.
+This proposal covers adopting existing external repositories into `github.com/prometheus-community`. Repositories adopted there are owned by their maintainers with best-effort oversight from the broader project. The broader organization split (including whether to consolidate `prometheus-community` into `prometheus` instead of defining cross-org placement and graduation rules) is addressed separately in [PROM-126](https://github.com/prometheus/proposals/pull/126). If [PROM-126](https://github.com/prometheus/proposals/pull/126) is accepted, this same adoption workflow applies directly to `github.com/prometheus`; until then, direct entry into or graduation to `github.com/prometheus` remains handled via a `PROM-NNN` proposal in `prometheus/proposals` and a Steering Committee majority vote.
 
 ![PROM-117 project adoption and incoming maintainer onboarding overview](../assets/0117-project-adoption-and-maintainer-onboarding/adoption-overview.png)
 
@@ -171,4 +172,4 @@ Single-sponsor approval makes it too easy for one employee to import their own c
 * [ ] Replace the obsolete instructions in `prometheus-community/community/REPOSITORIES.md` with a pointer to `prometheus/governance/PROJECT_ADOPTION.md` and triage or close stale adoption issues in `prometheus-community/community/issues`.
 * [ ] Document the atomic repository-import and verified-maintainer-onboarding runbook in `prometheus/org-infra/README.md`.
 * [ ] Apply the fast-track verification checklist to unblock the in-flight adoptions in [prometheus/org-infra#176](https://github.com/prometheus/org-infra/pull/176) (`pyrra`) and [prometheus/org-infra#180](https://github.com/prometheus/org-infra/pull/180) (`prometheus-elector`).
-* [ ] Open a follow-up proposal defining `github.com/prometheus` versus `github.com/prometheus-community` placement criteria, new empty repositories, and graduation between organizations (including SIG-led graduation tracks).
+* [ ] Resolve the two-organization layout (proposed consolidation into `github.com/prometheus`, versus formal placement and graduation rules) separately in [PROM-126](https://github.com/prometheus/proposals/pull/126).
