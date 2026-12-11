@@ -24,6 +24,8 @@ In an experiment at Grafana Labs it was shown that transferring NHCB over the wi
 ### Pitfalls of the current solution
 
 * Transferring classic histograms is inefficient and not atomic.
+* Migrating to NHCB outright is a breaking change: queries, rules and dashboards must be rewritten, even with [PROM-31: Store and query classic histograms as native histograms with custom buckets](./0031-classic-histograms-stored-as-native-histograms.md).
+* PROM-31 does not cover histograms that have both an exponential native histogram and a classic histogram. The NHCB cannot be stored next to the exponential native histogram, so the classic histogram is lost and cannot be recreated on the receiver side.
 
 ## Goals
 
@@ -86,18 +88,19 @@ In agent mode the Prometheus agent scrapes metrics and sends them to a Remote-Wr
 To enable the feature for transferring classic histograms as NHCB, the following steps need to be taken:
 
 1. Ensure that Remote-Write 2.0 protocol is used between the agent and the receiver.
-2. Enable the feature with `--web.remote-write-receiver.unwrap-classic-in-nhcb` on the receiver.
+2. Ensure that `send_native_histograms` is enabled in the `remote_write` config of the agent. Otherwise all histograms, including the wrapped NHCBs, are silently not sent. Note that if the option was disabled before, enabling it also starts sending the agent's exponential native histograms.
+3. Enable the feature with `--web.remote-write-receiver.unwrap-classic-in-nhcb` on the receiver.
    * Optionally set `--web.remote-write-receiver.unwrap-classic-in-nhcb-label` on the receiver. The label name must not conflict with any existing label name used by your metrics.
-3. Stop the agent (3).
-4. Configure the feature in scrape by enabling the `wrap_classic_in_nhcb` scrape configuration.
+4. Stop the agent (3).
+5. Configure the feature in scrape by enabling the `wrap_classic_in_nhcb` scrape configuration.
    * Optionally set the global `wrap_classic_in_nhcb_label` configuration option to the same label name as on the receiver.
-5. Start the agent.
+6. Start the agent.
 
 (3) When the feature is enabled while the agent is running, it means that the agent starts tracking NHCB series instead of classic histogram series, which are different time series. This in turn means that *the original series will be discontinued and get a staleness marker*. On the receiver side the new NHCB series are unwrapped to classic histogram series, so there is no change; however, the staleness markers would still be inserted, causing a small discontinuity. Stopping the agent clears the in-memory state (scrape cache) and thus avoids sending the staleness markers.
 
 #### Agent mode limitations
 
-1. The agent must use Remote-Write 2.0 and the receiver must be a Prometheus Remote-Write receiver with the feature enabled. Any other receiver stores the NHCB with the extra label instead of classic histogram series.
+1. The agent must use Remote-Write 2.0 with `send_native_histograms` enabled, and the receiver must be a Prometheus Remote-Write receiver with the feature enabled. Any other receiver stores the NHCB with the extra label instead of classic histogram series.
 2. The receiver must be configured before the agents, and the agents must be stopped while their configuration is changed, otherwise the receiver sees staleness markers for the original series, see footnote (3).
 3. The scrape cache holds the type and the custom values of NHCB series, which adds a small memory overhead, see footnote (1).
 4. The transfer is atomic, but for the label values `classic` and `both` the receiver converts the NHCB back into separate classic histogram series, so atomicity does not extend to storage.
