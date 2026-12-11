@@ -19,7 +19,7 @@
 
 ## Why
 
-In an experiment at Grafana Labs it was shown that transferring NHCB over the wire instead of classic histograms reduced the bandwidth required by 22% without noticeable degradation in the sender (Grafana Alloy), which saves money on cross-zone transfers. The experiment used Remote-Write 2.0 in both the baseline and the test. Also, transferring NHCB is atomic, so there cannot be partial information loss as with independent classic histogram series.
+In an experiment at Grafana Labs it was shown that transferring NHCB over the wire instead of classic histograms reduced the bandwidth by 22% without noticeable degradation in the sender (Grafana Alloy), which saves money on cross-zone transfers. The experiment used Remote-Write 2.0 in both the baseline and the test. Also, transferring NHCB is atomic, so there cannot be partial information loss as with independent classic histogram series.
 
 ### Pitfalls of the current solution
 
