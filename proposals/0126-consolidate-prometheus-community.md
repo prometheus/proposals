@@ -29,7 +29,6 @@ In practice, the split between the two organizations no longer matches stability
 * Widely deployed production projects sit in `prometheus-community`, including `helm-charts`, `windows_exporter`, `postgres_exporter`, `elasticsearch_exporter`, `pyrra`, and `yet-another-cloudwatch-exporter`.
 * Closely related repositories are split across both organizations: `prometheus/cloudwatch_exporter` sits apart from `prometheus-community/yet-another-cloudwatch-exporter`; `prometheus/codemirror-promql` sits apart from `prometheus-community/monaco-promql`, `vscode-promql`, `highlightjs-promql`, and `sublimelsp-promql`; `prometheus/scrape.rs` sits apart from `prometheus-community/promql-rs` and `prometheus-community/prometheus.rs`.
 * Early or ecosystem repositories such as `prometheus/scrape.rs`, `prometheus/prometheus-mcp`, and `prometheus/prometheus-opentelemetry-collector` already live in `github.com/prometheus` with no standardized maturity label.
-* `prometheus-community/community` holds the main Prometheus and ecosystem community meeting notes rather than a separate community sub-project.
 
 Running a second GitHub organization was meant to separate "core" from "everything else". Today it creates constant miscommunication without enforcing a clean boundary.
 
@@ -101,7 +100,7 @@ Keep `github.com/prometheus-community` permanently owned by the Prometheus Steer
 
 Across all 106 repositories in both organizations (audited December 2026), transferring the remaining 41 repositories from `prometheus-community` hits **only one name collision**:
 
-* **37 active non-colliding repositories** (including `prometheus-community/community`, which becomes `prometheus/community`): transfer directly into `github.com/prometheus`.
+* **37 active non-colliding repositories:** transfer directly into `github.com/prometheus`.
 * **1 colliding repository (`prometheus-community/prometheus`):** A fork of `prometheus/prometheus` described as `"testing prometheus repo for prometheus/test-infra"` (last pushed March 2026). Confirm with `test-infra` maintainers, then delete it if obsolete or rename it (for example, `prometheus-test-infra-fork`) before transferring.
 * **3 archived project repositories (`jiralert`, `kitefactory`, `parmetheus`):** Transfer as archived repositories into `github.com/prometheus` so zero project repos remain in `prometheus-community` while keeping their redirects active.
 
