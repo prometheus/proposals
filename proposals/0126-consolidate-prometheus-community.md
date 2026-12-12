@@ -30,7 +30,7 @@ In practice, the split between the two organizations no longer matches stability
 * Closely related repositories are split across both organizations: `prometheus/cloudwatch_exporter` sits apart from `prometheus-community/yet-another-cloudwatch-exporter`; `prometheus/codemirror-promql` sits apart from `prometheus-community/monaco-promql`, `vscode-promql`, `highlightjs-promql`, and `sublimelsp-promql`; `prometheus/scrape.rs` sits apart from `prometheus-community/promql-rs` and `prometheus-community/prometheus.rs`.
 * Early or ecosystem repositories such as `prometheus/scrape.rs`, `prometheus/prometheus-mcp`, and `prometheus/prometheus-opentelemetry-collector` already live in `github.com/prometheus` with no standardized maturity label.
 
-Running a second GitHub organization was meant to separate "core" from "everything else". Today it creates constant miscommunication without enforcing a clean boundary.
+Running a second GitHub organization was meant to separate "core" from "everything else". Today it might create more confusion than help, with inconsistencies and unclear boundaries. The main negative consequence is that we spend too much engineering time debating where we should put things when effectively the decision might not matter a lot.
 
 ### Pitfalls of the current solution
 
