@@ -60,7 +60,7 @@ Leads should have a clear vision for what their area can become. They develop th
 
 Lead candidates and the Steering Committee discuss their experience and ability to serve the group. Relevant experience includes expertise in the area, guiding discussions and proposals, and leading projects. Selection depends on judgment and the group's needs.
 
-**Limitations on Company Representation:** At least two leads must have different company affiliations. Employment and contracting relationships count as affiliation. Companies in the same conglomerate count as one company, as defined in [GOVERNANCE.md](https://github.com/prometheus/governance/blob/main/GOVERNANCE.md#limitations-on-company-representation). Independent contributors without a company affiliation count separately from companies and from one another. The Steering Committee resolves questions about affiliation without the involvement of members who have a conflict of interest.
+**Limitations on Company Representation:** At least two leads must have different company affiliations. Affiliation rules follow [GOVERNANCE.md](https://github.com/prometheus/governance/blob/main/GOVERNANCE.md#limitations-on-company-representation).
 
 ### Maintainers and decisions
 
@@ -115,6 +115,7 @@ The proposer opens a public charter pull request in `prometheus/governance`, und
 ## Public communication channels
 
 <List the public channels and links that people can use to participate.>
+<Specify if a regular meeting will be added to the Prometheus public calendar.>
 ```
 
 During review, the proposed leads discuss the charter with affected maintainers and groups. Assigning an actively maintained repository requires consent from its maintainers. The charter must make responsibilities clear where groups share a repository.
