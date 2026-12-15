@@ -126,7 +126,7 @@ SIG leadership does not grant repository maintainership or additional repository
 
 ### Changes and exceptional situations
 
-Leads keep the charter current as people and responsibilities change. Changes to scope require committee approval and agreement from affected maintainers. This includes consent before expanding a SIG's authority over an actively maintained repository.
+Leads keep the charter current as people and responsibilities change. Changes to scope require Steering Committee approval and agreement from affected maintainers. This includes consent before expanding a SIG's authority over an actively maintained repository.
 
 The Steering Committee handles exceptional situations with the affected community and within project governance. Examples include leadership vacancies, changes in company representation, inactive groups, and dissolution.
 
