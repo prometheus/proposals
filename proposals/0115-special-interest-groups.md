@@ -14,7 +14,7 @@
   * [OpenTelemetry Technical Committee charter](https://github.com/open-telemetry/community/blob/main/tech-committee-charter.md)
   * [CNCF Technical Advisory Groups](https://contribute.cncf.io/community/tags/)
 
-> Special Interest Groups (SIGs) give contributors a clear place to work together. Each SIG has an agreed scope, leads, and a Steering Committee liaison. Leads serve the group, help it make informed decisions, and develop its community. Maintainers keep responsibility for strategy, policy, and implementation in their areas.
+> Special Interest Groups (SIGs) give contributors a clear place to work together. Each SIG has an agreed scope, leads, communication channels and optional assigned repositories. Leads serve the group, help it make informed decisions, and develop its community. Maintainers keep responsibility for strategy, policy, and implementation in their areas.
 
 ## Why
 
@@ -68,15 +68,13 @@ Maintainers retain responsibility for strategy, policy, and implementation in th
 
 Consensus is the normal way to make decisions. Leads help the group find solutions that people can support. When genuine efforts to reach agreement fail, leads can use judgment to make a decision within the SIG's scope. They must hear affected people, consider opposing views, and explain their reasoning. This is a last resort. Frequent reliance on authority is a sign that the group needs leadership support.
 
-Participants can ask the liaison for help or a decision. If the community cannot resolve the issue, it can ask the full Steering Committee to decide. A contested change must wait while the full committee considers an escalation. Other work can continue.
+Participants can ask the Steering Committee for help. If the community cannot resolve the issue, it can ask the committee to decide. A contested change must wait while the committee considers an escalation. Other work can continue.
 
-### Steering Committee liaison
+### Steering Committee support
 
-Each SIG has a liaison who is a Steering Committee member. The liaison cannot also lead that SIG.
+Participants can approach any Steering Committee member for support. The committee helps leads develop their leadership, resolve disagreements, and keep work within the charter and project mission. It also helps arrange community resources through existing policies and administrators.
 
-The liaison helps leads develop their leadership, resolve disagreements, and keep work within the charter and project mission. They bring the group's needs to the committee and share wider community priorities with the group. They also help arrange community resources through existing policies and administrators.
-
-The liaison supports the group without approving each routine decision. Participants can ask the full committee to review a liaison decision. The liaison does not take part in deciding an appeal of their own decision.
+The committee supports SIGs without approving each routine decision.
 
 ### SIG creation
 
@@ -117,18 +115,11 @@ The proposer opens a public charter pull request in `prometheus/governance`, und
 ## Public communication channels
 
 <List the public channels and links that people can use to participate.>
-
-## Steering Committee liaison
-
-<!-- The liaison must be a Steering Committee member who volunteers to serve. -->
-<!-- The liaison cannot also lead this SIG. -->
-
-<Name and GitHub username of the liaison.>
 ```
 
-During review, the proposed leads and liaison discuss the charter with affected maintainers and groups. Assigning an actively maintained repository requires consent from its maintainers. The charter must make responsibilities clear where groups share a repository.
+During review, the proposed leads discuss the charter with affected maintainers and groups. Assigning an actively maintained repository requires consent from its maintainers. The charter must make responsibilities clear where groups share a repository.
 
-The leads and liaison agree to serve. The Steering Committee reviews the group's purpose, leadership, and scope. It votes on recognition through its decision process. The approved charter records recognition when the pull request is merged.
+The leads agree to serve. The Steering Committee reviews the group's purpose, leadership, and scope. It votes on recognition through its decision process. The approved charter records recognition when the pull request is merged.
 
 SIG leadership does not grant repository maintainership or higher repository permissions. Access requests follow existing policies and approval processes.
 
@@ -136,7 +127,7 @@ SIG leadership does not grant repository maintainership or higher repository per
 
 Leads keep the charter current as people and responsibilities change. Changes to scope require committee approval and agreement from affected maintainers. This includes consent before expanding a SIG's authority over an actively maintained repository.
 
-The Steering Committee handles exceptional situations with the affected community and within project governance. Examples include leadership vacancies, changes in company representation, inactive groups, and dissolution. The committee also arranges support if no liaison is available.
+The Steering Committee handles exceptional situations with the affected community and within project governance. Examples include leadership vacancies, changes in company representation, inactive groups, and dissolution.
 
 This proposal defines normal SIG operation. It leaves detailed procedures for exceptional cases outside its scope. The community can propose additional rules when experience shows a repeated need.
 
@@ -148,7 +139,7 @@ This proposal defines normal SIG operation. It leaves detailed procedures for ex
 ## Action Plan
 
 * [ ] Reach agreement on this proposal.
-* [ ] Adopt the required governance amendments through the existing amendment process. Document SIG recognition, leadership responsibilities, liaison support, and committee responsibility for exceptional situations.
+* [ ] Adopt the required governance amendments through the existing amendment process. Document SIG recognition, leadership responsibilities, committee support, and committee responsibility for exceptional situations.
 * [ ] Update `ROLES.md` to describe Member eligibility for SIG leadership. Preserve maintainer responsibilities, contribution counts, and existing access policies.
 * [ ] Add the charter template and an index under `prometheus/governance/sigs/`.
 * [ ] Announce the process and invite SIG proposals. Use experience from the first groups to assess whether more guidance is needed.
