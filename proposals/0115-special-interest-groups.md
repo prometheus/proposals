@@ -122,7 +122,7 @@ During review, the proposed leads discuss the charter with affected maintainers 
 
 The leads agree to serve. The Steering Committee reviews the group's purpose, leadership, and scope. It votes on recognition through its decision process. The approved charter records recognition when the pull request is merged.
 
-SIG leadership does not grant repository maintainership or higher repository permissions. Access requests follow existing policies and approval processes.
+SIG leadership does not grant repository maintainership or additional repository permissions. Access requests follow existing policies and approval processes.
 
 ### Changes and exceptional situations
 
