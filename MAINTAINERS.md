@@ -1,8 +1,10 @@
-* Arthur Silva Sens <arthursens2005@gmail.com> @ArthurSens
-* Bartłomiej Płotka <bwplotka@gmail.com> @bwplotka
-* Ben Kochie <superq@gmail.com> @SuperQ
+<!-- Generated from https://github.com/prometheus/org-infra/blob/main/team-members.yaml; edit the catalog instead. -->
+
+* Arthur Silva Sens <arthursens2005@gmail.com> @arthursens
 * Bryan Boreham <bjboreham@gmail.com> @bboreham
-* Jan Fajerski <prometheus@fajerski.name> @jan--f
-* Julien Pivotto <roidelapluie@prometheus.io> @roidelapluie
+* Bartłomiej Płotka <bwplotka@gmail.com> @bwplotka
+* Jan Fajerski <github@fajerski.name> @jan--f
 * Kemal Akkoyun <kakkoyun@gmail.com> @kakkoyun
-* Solomon Jacobs <solomonjacobs@protonmail.com> @SoloJacobs
+* Julien Pivotto <roidelapluie@prometheus.io> @roidelapluie
+* Solomon Jacobs <solomonjacobs@protonmail.com> @solojacobs
+* Ben Kochie <superq@gmail.com> @superq
