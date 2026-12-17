@@ -45,7 +45,6 @@ External project authors and maintainers considering donating a repository to Pr
 
 ## Non-Goals
 
-* Reorganizing or transferring repositories already hosted in `prometheus` or `prometheus-community`. Existing repositories in `prometheus`, including core exporters, stay where they are.
 * Changing the regular contributor ladder in [ROLES.md](https://github.com/prometheus/governance/blob/main/ROLES.md) for individual contributors joining existing Prometheus repositories.
 * Redefining the [PROM-95](./0095-teams-and-org-permissions.md) team hierarchy (`members` -> `<repo>-maintainers` -> optional `<repo>-admins`).
 * Replacing CNCF legal processes when trademark transfers or non-Apache-2.0 licenses require Linux Foundation legal review.
