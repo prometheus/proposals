@@ -23,9 +23,7 @@
 
 ## Why
 
-The Prometheus project operates two main GitHub organizations under [Prometheus Governance](https://github.com/prometheus/governance/blob/main/GOVERNANCE.md): `github.com/prometheus` (64 active repositories in `org-infra`) and `github.com/prometheus-community` (40 active repositories). Governance 2.0, the elected Steering Committee, [PROM-95](./0095-teams-and-org-permissions.md), and [prometheus/org-infra](https://github.com/prometheus/org-infra), a private repository visible only to Prometheus Members, gave us clear rules for individual contributors joining the org and becoming maintainers.
-
-We still lack an up-to-date process for adopting external repositories into `prometheus-community`, and for onboarding the existing maintainers who arrive with them.
+With Governance 2.0, there is more clarity on how contributors join the organization and grow into maintainer positions through regular contributions to existing repositories. However, we still lack a clear process for adopting external repositories into `prometheus-community` without their existing maintainers losing maintainer status.
 
 Before Governance 2.0, adopting projects like [prometheus-community/helm-charts](https://github.com/prometheus-community/helm-charts) happened informally, with existing maintainers added straight to GitHub teams. When Governance 2.0 took effect in 2026, existing `MAINTAINERS.md` rosters were grandfathered into Member status. New donations arriving today have no equivalent path.
 
