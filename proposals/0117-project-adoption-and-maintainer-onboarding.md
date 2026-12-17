@@ -45,7 +45,6 @@ External project authors and maintainers considering donating a repository to Pr
 
 ## Non-Goals
 
-* Deciding the long-term split between `github.com/prometheus` and `github.com/prometheus-community`, creating brand-new empty repositories, or graduating repositories (including mature exporters) between organizations. The organization layout question is tracked separately in [PROM-126](https://github.com/prometheus/proposals/pull/126), which proposes consolidating `prometheus-community` into `prometheus`. Until that decision lands, direct adoption into or graduation to `github.com/prometheus` continues to require a `PROM-NNN` proposal in `prometheus/proposals` and a Steering Committee majority vote.
 * Reorganizing or transferring repositories already hosted in `prometheus` or `prometheus-community`. Existing repositories in `prometheus`, including core exporters, stay where they are.
 * Changing the regular contributor ladder in [ROLES.md](https://github.com/prometheus/governance/blob/main/ROLES.md) for individual contributors joining existing Prometheus repositories.
 * Redefining the [PROM-95](./0095-teams-and-org-permissions.md) team hierarchy (`members` -> `<repo>-maintainers` -> optional `<repo>-admins`).
