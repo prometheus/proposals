@@ -128,9 +128,6 @@ Concretely, we add a "Becoming a Member and Maintainer via Project Adoption" sec
 
 Once onboarded, fast-tracked maintainers hold ordinary Prometheus Member and Maintainer status with identical privileges and obligations. Their Steering Committee voting eligibility follows the normal electoral roll cutoff in [GOVERNANCE.md](https://github.com/prometheus/governance/blob/main/GOVERNANCE.md#timeline), which publishes the eligible voter list at least 4 weeks before an election. They follow the same `GOVERNANCE.md` inactivity rules, mature-project exception, emeritus process, and involuntary-removal rules as every other Member.
 
-### Migrating in-flight adoptions
-
-Repositories already transferred to `prometheus-community` whose maintainers are currently blocked in `prometheus/org-infra`, specifically [prometheus/org-infra#176](https://github.com/prometheus/org-infra/pull/176) for `pyrra` and [prometheus/org-infra#180](https://github.com/prometheus/org-infra/pull/180) for `prometheus-elector`, do not need to re-transfer. Because `prometheus/org-infra` is private, incoming non-Member maintainers cannot view or comment on those PRs. Once this proposal is accepted and `ROLES.md` is updated, sponsors and incoming maintainers complete the fast-track verification checklist publicly in a short tracking issue in `prometheus/governance`. Completing the 2 cross-employer sponsor endorsements, nominee 2FA/CoC attestation, and Steering Committee verification unblocks both `org-infra` PRs immediately.
 
 ### Open questions
 
