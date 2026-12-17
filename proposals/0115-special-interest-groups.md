@@ -24,7 +24,7 @@ A SIG gives this work a clear home. Contributors can find its purpose, current w
 
 SIGs can also help develop an area that needs more contributors. The Steering Committee can identify a need and help people form a group. Its leads then build participation and help turn shared goals into progress.
 
-The main benefits are easier participation and faster, informed decisions. Leads need time and judgment to achieve these benefits. This proposal defines their responsibilities and the support they can expect.
+The benefits are clearer participation for new contributors, faster decisions, and stronger cohesion and coordination between cross-repository projects. Leads need time and judgment to achieve these benefits. This proposal defines their responsibilities and the support they can expect.
 
 ## Goals
 
