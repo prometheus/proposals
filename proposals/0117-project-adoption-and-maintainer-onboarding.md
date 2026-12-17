@@ -143,7 +143,7 @@ Under the status quo, every non-Member maintainer of a donated repository must s
 Keeping the standard ladder unchanged leaves one uniform rule with zero exceptions. In practice, strict enforcement breaks code donations in three ways:
 
 * Pre-transfer commits do not appear in Prometheus DevStats.
-* Mature low-churn tools (`prometheus-elector`) and non-code co-maintainers (`pyrra` UX/UI) fail a raw 20-commit trailing-year check.
+* Mature low-churn tools and non-code co-maintainers fail a raw 20-commit trailing-year check.
 * Transferring a repository locks its own authors out of maintaining it until separate governance issues clear.
 
 Those hurdles discourage the exact ecosystem donations Prometheus wants to welcome.
