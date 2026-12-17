@@ -36,6 +36,7 @@ The main benefits are easier participation and faster, informed decisions. Leads
 ## Non-Goals
 
 * Create the first SIGs or assign existing repositories to them.
+* Create an explicit SIG for every individual repository or project (e.g. alertmanager, client_golang, prometheus)
 * Add a level to the contributor ladder or change contribution counts.
 * Create new repository access rules or infrastructure automation.
 * Define a procedure for every dispute, vacancy, or change in membership.
@@ -44,7 +45,7 @@ The main benefits are easier participation and faster, informed decisions. Leads
 
 ### SIG scope and participation
 
-A SIG is a recognized group with responsibility for an agreed area of Prometheus. Its scope can cover related repositories, a shared technical concern, or a community function. This framework covers `prometheus` and `prometheus-community`.
+A SIG is a recognized group with responsibility for an agreed area of Prometheus. Its scope can cover related repositories, a shared technical concern, or a community function.
 
 The SIG's public charter states its purpose, scope, and responsibilities. A SIG can form around an existing informal group or an emerging area. It does not need assigned repositories or an established group of implementers.
 
