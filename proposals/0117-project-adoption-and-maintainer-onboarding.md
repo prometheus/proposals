@@ -19,7 +19,7 @@
   * [PROM-95: Standardize Prometheus GitHub teams and repository access](./0095-teams-and-org-permissions.md)
   * [Current prometheus-community REPOSITORIES.md](https://github.com/prometheus-community/community/blob/master/REPOSITORIES.md)
 
-> TL;DR: Define a governance process for adopting external projects into `github.com/prometheus-community`, replacing the outdated `prometheus-community/community/REPOSITORIES.md`. Fold a verified fast-track onboarding check for existing non-Member maintainers directly into the adoption review so proven maintainers keep access on day one while Steering Committee elections stay protected from abuse. The future of the two-organization split (whether to consolidate `prometheus-community` into `prometheus` or formalize placement and graduation criteria) is handled separately in [PROM-126](https://github.com/prometheus/proposals/pull/126).
+> TL;DR: Define a governance process for adopting external projects into `github.com/prometheus-community`, replacing the outdated `prometheus-community/community/REPOSITORIES.md`. Fold a verified fast-track onboarding check for existing non-Member maintainers directly into the adoption review so proven maintainers keep access on day one while Steering Committee elections stay protected from abuse.
 
 ## Why
 
