@@ -35,7 +35,7 @@ Before Governance 2.0, adopting projects like [prometheus-community/helm-charts]
 
 ## Goals
 
-* Replace the obsolete `prometheus-community/community/REPOSITORIES.md` workflow with an `org-infra`-native adoption process for `github.com/prometheus-community` covering licensing, CNCF IP hygiene, sponsorship, review, and archival.
+* Replace the obsolete `prometheus-community/community/REPOSITORIES.md` workflow with an `org-infra`-native adoption process for `github.com/prometheus-community` covering licensing, CNCF IP hygiene, sponsorship, and review.
 * Provide a verified fast-track onboarding path for existing non-Member maintainers of adopted projects. Proven maintainers keep access on day one without opening election-gaming loopholes or creating a second-class maintainer tier.
 * Keep the process light enough to encourage high-value community donations, such as exporters and operational tools, while preserving Governance 2.0 accountability.
 
@@ -108,9 +108,6 @@ Adoption follows six steps:
 5. Transfer and onboard atomically. The Steering Committee liaison coordinates and accepts the GitHub transfer into `prometheus-community`. Immediately afterward, the Steering Committee liaison or automation handles the repository import, branch protections, creates the `<repo>-maintainers` team, adds verified incoming maintainers to `members` and `<repo>-maintainers` teams, and enables `MAINTAINERS.md` sync. If adopted under a SIG, update the SIG's charter repository assignments.
 6. Complete post-transfer hygiene. Incoming maintainers align `CODE_OF_CONDUCT.md`, `SECURITY.md`, `LICENSE`, DCO checks, and planned package or container registry migrations. Keep the adoption issue open until these cleanup items are done.
 
-### Unmaintained repositories and archival
-
-Adopting a project is not a permanent obligation to carry unmaintained code. A repository triggers archival review if it sits without active maintainers for 6 months, either with an empty roster in `org-infra` or with maintainers who are inactive per [GOVERNANCE.md](https://github.com/prometheus/governance/blob/main/GOVERNANCE.md#inactivity) and unresponsive to security reports. The relevant SIG and its Steering Committee liaison, or the Steering Committee when no SIG applies, post a public call for maintainers via a repository issue, `#prometheus-dev`, and `prometheus-developers` for at least 30 days. If no qualified maintainers step forward, the Steering Committee archives the repository in `org-infra`, or considers transferring it out when an external community asks to continue it and CNCF trademark rules allow.
 
 ### Onboarding existing maintainers of adopted projects
 
@@ -182,7 +179,7 @@ Single-sponsor approval makes it too easy for one employee to import their own c
 ## Action Plan
 
 * [ ] Reach consensus on this proposal in `prometheus/proposals`, hold at least a 2-week public comment window, and approve the `prometheus/governance` amendment with a 2/3 Steering Committee vote per [GOVERNANCE.md](https://github.com/prometheus/governance/blob/main/GOVERNANCE.md#changes-to-the-governance).
-* [ ] Add a `PROJECT_ADOPTION.md` policy document to `prometheus/governance` (linked from `GOVERNANCE.md` and `ROLES.md`) defining adoption prerequisites, the three roles, the SIG-led and fallback adoption workflow for `prometheus-community`, and archival rules.
+* [ ] Add a `PROJECT_ADOPTION.md` policy document to `prometheus/governance` (linked from `GOVERNANCE.md` and `ROLES.md`) defining adoption prerequisites, the three roles, and the SIG-led and fallback adoption workflow for `prometheus-community`.
 * [ ] Update `prometheus/governance/ROLES.md` with the "Becoming a Member and Maintainer via Project Adoption" fast-track path, covering pre-transfer contribution credit, mature-project and non-code stewardship, the 4 individual checks, and the default cap of 3 fast-tracked maintainers per donation.
 * [ ] Add a `.github/ISSUE_TEMPLATE/repo-adoption.yml` issue template and `repo-adoption` label in `prometheus/governance`.
 * [ ] Replace the obsolete instructions in `prometheus-community/community/REPOSITORIES.md` with a pointer to `prometheus/governance/PROJECT_ADOPTION.md` and triage or close stale adoption issues in `prometheus-community/community/issues`.
