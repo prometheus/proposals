@@ -8,8 +8,6 @@
 * **Other docs or links:**
   * [Prometheus governance](https://prometheus.io/governance/)
   * [Prometheus contributor roles](https://github.com/prometheus/governance/blob/main/ROLES.md)
-  * [Prometheus proposal process](https://github.com/prometheus/proposals#proposal-process)
-  * [PROM-95: GitHub teams and repository access](0095-teams-and-org-permissions.md)
   * [Kubernetes community governance](https://github.com/kubernetes/community/blob/master/governance.md)
   * [OpenTelemetry Technical Committee charter](https://github.com/open-telemetry/community/blob/main/tech-committee-charter.md)
   * [CNCF Technical Advisory Groups](https://contribute.cncf.io/community/tags/)
@@ -36,7 +34,6 @@ The benefits are clearer participation for new contributors, faster decisions, a
 ## Non-Goals
 
 * Create the first SIGs or assign existing repositories to them.
-* Create an explicit SIG for every individual repository or project (e.g. alertmanager, client_golang, prometheus)
 * Add a level to the contributor ladder or change contribution counts.
 * Create new repository access rules or infrastructure automation.
 * Define a procedure for every dispute, vacancy, or change in membership.
