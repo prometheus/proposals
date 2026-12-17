@@ -27,10 +27,6 @@ With Governance 2.0, there is more clarity on how contributors join the organiza
 
 Before Governance 2.0, adopting projects like [prometheus-community/helm-charts](https://github.com/prometheus-community/helm-charts) happened informally, with existing maintainers added straight to GitHub teams. When Governance 2.0 took effect in 2026, existing `MAINTAINERS.md` rosters were grandfathered into Member status. New donations arriving today have no equivalent path.
 
-Two recent imports hit this wall immediately:
-
-* In [prometheus/org-infra#150](https://github.com/prometheus/org-infra/pull/150), `prometheus-community/pyrra` was imported with an empty maintainer roster (`pyrra: []`). When [@metalmatze](https://github.com/metalmatze) opened [prometheus/org-infra#176](https://github.com/prometheus/org-infra/pull/176) to add Pyrra's UX/UI co-maintainer [@nadinevehling](https://github.com/nadinevehling), the PR stalled because she had no separate Membership Application in `prometheus/governance`.
-* In [prometheus/org-infra#180](https://github.com/prometheus/org-infra/pull/180), [@jlevesy](https://github.com/jlevesy) transferred `jlevesy/prometheus-elector`, a mature Apache-2.0 tool he built and maintained since 2022, to `prometheus-community/prometheus-elector`. Adding him to `prometheus-elector-maintainers` stalled for the same reason. `org-infra` nests every `<repo>-maintainers` team under `members`, and [ROLES.md](https://github.com/prometheus/governance/blob/main/ROLES.md) requires a separate Membership Application first.
 
 ### Pitfalls of the current solution
 
