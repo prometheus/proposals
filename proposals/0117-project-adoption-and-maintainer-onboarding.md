@@ -32,7 +32,6 @@ Before Governance 2.0, adopting projects like [prometheus-community/helm-charts]
 
 1. [prometheus-community/community/REPOSITORIES.md](https://github.com/prometheus-community/community/blob/master/REPOSITORIES.md) contains outdated adoption documentation that can't be followed under current Governance.
 2. Under current Governance, becoming a Member is a requirement to become a Maintainer, which proves to be difficult for folks interested in joining our organization through project donations. [ROLES.md](https://github.com/prometheus/governance/blob/main/ROLES.md) expects at least 20 qualifying contributions in the past year, usually checked via CNCF DevStats, which does not index pre-transfer work and excludes mature low-churn tools or non-code co-maintainers.
-4. No safeguards against unverified bulk onboarding. Automatically granting full voting Member status to everyone listed in a donated `README.md` would create an election-gaming loophole for Steering Committee votes and let stale or unvetted accounts into both GitHub organizations.
 
 ## Goals
 
