@@ -31,7 +31,7 @@ Before Governance 2.0, adopting projects like [prometheus-community/helm-charts]
 ### Pitfalls of the current solution
 
 1. [prometheus-community/community/REPOSITORIES.md](https://github.com/prometheus-community/community/blob/master/REPOSITORIES.md) contains outdated adoption documentation that can't be followed under current Governance.
-2. Maintainers lose access to their own donated project. Under [PROM-95](./0095-teams-and-org-permissions.md), only Prometheus Members can sit in `<repo>-maintainers`. Transferring a repository before completing a separate Membership Application leaves the repository without its author in `org-infra` while paperwork catches up.
+2. Under current Governance, becoming a Member is a requirement to become a Maintainer, which proves to be difficult for folks interested in joining our organization through project donations.
 3. Standard `ROLES.md` thresholds do not fit external donations. `ROLES.md` expects at least 20 qualifying contributions in the past year, usually checked via CNCF DevStats. Pre-transfer commits in an external repository do not appear in Prometheus DevStats yet. Mature, low-churn tools like `prometheus-elector` (21 commits over four years) and non-code co-maintainers like Pyrra's UX/UI maintainer fail a raw 20-commit trailing-year check, even though their stewardship is why we adopted the repo.
 4. No safeguards against unverified bulk onboarding. Automatically granting full voting Member status to everyone listed in a donated `README.md` would create an election-gaming loophole for Steering Committee votes and let stale or unvetted accounts into both GitHub organizations.
 
