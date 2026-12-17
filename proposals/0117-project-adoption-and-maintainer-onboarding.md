@@ -10,7 +10,6 @@
   * [prometheus/org-infra#176: Add Pyrra maintainers and generate its MAINTAINERS.md](https://github.com/prometheus/org-infra/pull/176) (private repo)
   * [prometheus/org-infra#150: Import pyrra and promql-rs and add their maintainer teams](https://github.com/prometheus/org-infra/pull/150) (private repo)
   * [PROM-95: Standardize Prometheus GitHub teams and repository access](https://github.com/prometheus/proposals/pull/95)
-  * [PROM-114: Nominate maintainers via pull requests to org-infra](https://github.com/prometheus/proposals/pull/114)
   * [PROM-115: Establish Prometheus Special Interest Groups](https://github.com/prometheus/proposals/pull/115)
   * [PROM-126: Consolidate prometheus-community into prometheus](https://github.com/prometheus/proposals/pull/126)
 
