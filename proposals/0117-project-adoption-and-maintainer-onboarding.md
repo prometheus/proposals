@@ -53,7 +53,6 @@ External project authors and maintainers considering donating a repository to Pr
 
 This proposal covers adopting existing external repositories into `github.com/prometheus-community`.
 
-![PROM-117 project adoption and incoming maintainer onboarding overview](../assets/0117-project-adoption-and-maintainer-onboarding/adoption-overview.png)
 
 ### Adoption prerequisites
 
