@@ -27,7 +27,6 @@ With Governance 2.0, there is more clarity on how contributors join the organiza
 
 Before Governance 2.0, adopting projects like [prometheus-community/helm-charts](https://github.com/prometheus-community/helm-charts) happened informally, with existing maintainers added straight to GitHub teams. When Governance 2.0 took effect in 2026, existing `MAINTAINERS.md` rosters were grandfathered into Member status. New donations arriving today have no equivalent path.
 
-
 ### Pitfalls of the current solution
 
 1. [prometheus-community/community/REPOSITORIES.md](https://github.com/prometheus-community/community/blob/master/REPOSITORIES.md) contains outdated adoption documentation that can't be followed under current Governance.
@@ -52,7 +51,6 @@ External project authors and maintainers considering donating a repository to Pr
 ## How
 
 This proposal covers adopting existing external repositories into `github.com/prometheus-community`.
-
 
 ### Adoption prerequisites
 
@@ -102,12 +100,12 @@ Adoption follows six steps:
    ```
 
    </details>
+
 2. Complete the adoption checklist. Include the source repository URL, ecosystem fit summary, license and IP confirmation, artifact handover plan, proposed incoming maintainers, and the adoption sponsors.
 3. Review and endorse. The adoption sponsors and Steering Committee liaison evaluate the repository against the baseline prerequisites and any domain-specific SIG criteria. If they agree to proceed, adoption sponsors comment with explicit endorsement of the repository and any incoming maintainers, and guide incoming maintainers through verification.
 4. Run a 7-calendar-day public review window. Announce the issue in `#prometheus-dev` on CNCF Slack, and on `prometheus-developers` if notable. Approval uses lazy consensus once the adoption sponsors and Steering Committee liaison confirm and incoming maintainer checks pass. The Steering Committee liaison approves the transfer if neither a Steering Committee member nor two or more Maintainers raise an unresolved objection within 7 days. Unresolved objections, or disagreements between the adoption sponsors and Steering Committee liaison, escalate to a Steering Committee majority vote per [GOVERNANCE.md](https://github.com/prometheus/governance/blob/main/GOVERNANCE.md#decision-process). Non-Apache-2.0 license exceptions and fast-tracks exceeding 3 incoming non-Member maintainers always require a Steering Committee majority vote.
 5. Transfer and onboard atomically. The Steering Committee liaison coordinates and accepts the GitHub transfer into `prometheus-community`. Immediately afterward, the Steering Committee liaison or automation handles the repository import, branch protections, creates the `<repo>-maintainers` team, adds verified incoming maintainers to `members` and `<repo>-maintainers` teams, and enables `MAINTAINERS.md` sync. If adopted under a SIG, update the SIG's charter repository assignments.
 6. Complete post-transfer hygiene. Incoming maintainers align `CODE_OF_CONDUCT.md`, `SECURITY.md`, `LICENSE`, DCO checks, and planned package or container registry migrations. Keep the adoption issue open until these cleanup items are done.
-
 
 ### Onboarding existing maintainers of adopted projects
 
@@ -127,7 +125,6 @@ Concretely, we add a "Becoming a Member and Maintainer via Project Adoption" sec
 4. Existing maintainers who will not join the Prometheus organization due to voluntarily stepping down will be listed as Emeritus through this process.
 
 Once onboarded, fast-tracked maintainers hold ordinary Prometheus Member and Maintainer status with identical privileges and obligations. Their Steering Committee voting eligibility follows the normal electoral roll cutoff in [GOVERNANCE.md](https://github.com/prometheus/governance/blob/main/GOVERNANCE.md#timeline), which publishes the eligible voter list at least 4 weeks before an election. They follow the same `GOVERNANCE.md` inactivity rules, mature-project exception, emeritus process, and involuntary-removal rules as every other Member.
-
 
 ### Open questions
 
