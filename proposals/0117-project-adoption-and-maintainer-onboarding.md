@@ -74,6 +74,34 @@ Three roles participate in a `prometheus-community` adoption:
 Adoption follows six steps:
 
 1. Open an adoption issue in [prometheus/governance](https://github.com/prometheus/governance/issues) using a new `repo-adoption` issue template.
+
+   <details>
+   <summary>Example <code>repo-adoption</code> issue template</summary>
+
+   ```markdown
+   ### Source repository
+   - Repository URL:
+   - Target SIG (if applicable):
+
+   ### Ecosystem fit
+   - Summary of what the project does and why it fits Prometheus:
+   - Overlap or migration plan for any existing repository (if applicable):
+
+   ### Licensing, IP, and release ownership
+   - [ ] Repository uses Apache-2.0 (or note license exception for SC/CNCF review)
+   - [ ] Copyright holders and any sponsoring employer consent to transfer under CNCF/Prometheus governance with DCO
+   - Handover plan for packages, container images, or domains:
+
+   ### Proposed incoming maintainers
+   List each existing maintainer with GitHub handle, employer/affiliation, role, and links to representative work:
+   - `@handle` (Affiliation) - Role - Links
+
+   ### Adoption sponsors
+   - Sponsor 1 (`@handle`, Affiliation):
+   - Sponsor 2 (`@handle`, Affiliation):
+   ```
+
+   </details>
 2. Complete the adoption checklist. Include the source repository URL, ecosystem fit summary, license and IP confirmation, artifact handover plan, proposed incoming maintainers, and the adoption sponsors.
 3. Review and endorse. The adoption sponsors and Steering Committee liaison evaluate the repository against the baseline prerequisites and any domain-specific SIG criteria. If they agree to proceed, adoption sponsors comment with explicit endorsement of the repository and any incoming maintainers, and guide incoming maintainers through verification.
 4. Run a 7-calendar-day public review window. Announce the issue in `#prometheus-dev` on CNCF Slack, and on `prometheus-developers` if notable. Approval uses lazy consensus once the adoption sponsors and Steering Committee liaison confirm and incoming maintainer checks pass. The Steering Committee liaison approves the transfer if neither a Steering Committee member nor two or more Maintainers raise an unresolved objection within 7 days. Unresolved objections, or disagreements between the adoption sponsors and Steering Committee liaison, escalate to a Steering Committee majority vote per [GOVERNANCE.md](https://github.com/prometheus/governance/blob/main/GOVERNANCE.md#decision-process). Non-Apache-2.0 license exceptions and fast-tracks exceeding 3 incoming non-Member maintainers always require a Steering Committee majority vote.
